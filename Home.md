@@ -1,7 +1,7 @@
 # Java Path
-Java Path is a script language for deep Java object initialization.
+Java Path is a very simple inline script language for deep Java object initialization.
 
-Dependency. 
+### Dependency. 
 Check for latest version at https://mvnrepository.com/artifact/com.aegisql/java-path
 ```xml
 <dependency>
@@ -10,3 +10,7 @@ Check for latest version at https://mvnrepository.com/artifact/com.aegisql/java-
     <version>0.0.2</version>
 </dependency>
 ```
+
+### Formal syntax
+https://github.com/aegisql/java-path/blob/master/src/main/javacc/JavaPath.jjt
+
