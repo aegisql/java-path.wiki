@@ -10,6 +10,7 @@ Check for latest version at the [Maven Repository](https://mvnrepository.com/art
     <version>0.0.2</version>
 </dependency>
 ```
+The [README](https://github.com/aegisql/java-path/blob/master/README.md) file contains build instructions.
 
 ### Formal syntax
 https://github.com/aegisql/java-path/blob/master/src/main/javacc/JavaPath.jjt
