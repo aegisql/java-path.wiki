@@ -91,9 +91,8 @@ Let's talk about limitations. JavaPath is a language for inline deep data instan
 * **Fields.** Think of a _field_ as about getter and setter method at the same place.
 
 In the call chain 
-```java
+
 a<sub>0</sub>.a<sub>1</sub>...a<sub>n</sub>
-```
 
 
 ### Usages
