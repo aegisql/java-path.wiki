@@ -133,6 +133,7 @@ Most trivial use case. Access field of the root element by it's name.
 </td>
 </tr>
 <tr>
+<!-- end of 1 -->
 
 <!-- 2 -->
 <tr>
@@ -152,6 +153,43 @@ Root object of class 'B' contains field 'a' of class 'A', which has a field 'nam
 </td>
 </tr>
 <tr>
+<!-- end of 2 -->
+
+<tr>
+<td colspan="3">Note that fields do not need to be public</td>
+</tr>
+
+<tr>
+<th colspan="3">Methods</th>
+</tr>
+
+<!-- 3 -->
+<tr>
+<td rowspan="2"><pre>
+public static class A {
+    String name;
+    public void setName(String name) {
+        this.name = name;
+    }
+}
+</pre></td>
+<td><pre>
+"setName"
+</pre></td>
+<td>
+Use setter name without parentheses and parameters. 
+</td>
+</tr>
+
+<tr>
+<td><pre>
+"setName($)"
+</pre></td>
+<td>
+Use setter name with parentheses and value placeholder. 
+</td>
+</tr>
+<!-- end of 3 -->
 
 </table>
 
