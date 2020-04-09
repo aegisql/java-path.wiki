@@ -118,6 +118,7 @@ is always a setter. Even if it returns any value it can be ignored.
 <th colspan="3">Fields</th>
 </tr>
 
+<!-- 1 -->
 <tr>
 <td rowspan="1"><pre>
 public static class A {
@@ -127,7 +128,27 @@ public static class A {
 <td><pre>
 "name"
 </pre></td>
-<td>Most trivial use case. Access field of the root element by it's name</td>
+<td>
+Most trivial use case. Access field of the root element by it's name.
+</td>
+</tr>
+<tr>
+
+<!-- 2 -->
+<tr>
+<td rowspan="1"><pre>
+public static class A {
+    String name;
+}
+public static class B {
+    A a;
+}
+</pre></td>
+<td><pre>
+"a.name"
+</pre></td>
+<td>
+</td>
 </tr>
 <tr>
 
