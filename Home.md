@@ -165,59 +165,60 @@ Root object of class 'B' contains field 'a' of class 'A', which has a field 'nam
 
 <!-- 3 -->
 <tr>
-<td rowspan="2"><pre>
+  <td rowspan="2"><pre>
 public static class A {
     String name;
     public void setName(String name) {
         this.name = name;
     }
 }
-</pre></td>
-<td><pre>
+  </pre></td>
+  <td><pre>
 "setName"
-</pre></td>
-<td>
+  </pre></td>
+  <td>
 Use setter name without parentheses and parameters. 
-</td>
+  </td>
 </tr>
 
 <tr>
-<td><pre>
+  <td><pre>
 "setName($)"
-</pre></td>
-<td>
+  </pre></td>
+  <td>
 Use setter name with parentheses and value placeholder. 
-</td>
+  </td>
 </tr>
 <!-- end of 3 -->
 
 <tr>
-<th colspan="3">Annotations</th>
+  <th colspan="3">Annotations</th>
 </tr>
 
 <tr>
-<td><pre>
+  <td><pre>
 @Label("name"[,more names])
-</pre></td>
-<td>
+  </pre></td>
+  <td>
 used to alternate name by which field or method is visible by the JavaPath
-</td>
-<td rowspan="2">
+  </td>
+  <td rowspan="2">
 There are two annotations in the JavaPath library that helps manage names used in the path statements.
-</td>
+  </td>
 </tr>
 
-<td><pre>
+<tr>
+  <td><pre>
 @NoLabel
-</pre></td>
-<td>
+  </pre></td>
+  <td>
 excludes name from visibility. Helps to resolve name conflicts
-</td>
+  </td>
 </tr>
 
 <!-- 4 -->
 <tr>
-<td rowspan="1"><pre>
+  <td rowspan="1"><pre>
 public static class A {
     String name;
     @Label({"name","first_name"})
@@ -225,21 +226,21 @@ public static class A {
         this.name = name;
     }
 }
-</pre></td>
-<td><pre>
+  </pre></td>
+  <td><pre>
 "name"<br>
 "first_name"<br>
 "setName"<br>
-</pre></td>
-<td>
+  </pre></td>
+  <td>
 Note that original name still can be used
-</td>
+  </td>
 </tr>
 <!-- end of 4 -->
 
 <!-- 5 -->
 <tr>
-<td rowspan="1"><pre>
+  <td rowspan="1"><pre>
 public static class A {
     StringBuilder stringBuilder = new StringBuilder();
     public void add(String str) {
@@ -250,14 +251,14 @@ public static class A {
         stringBuilder.append(val);
     }
 }
-</pre></td>
-<td><pre>
+  </pre></td>
+  <td><pre>
 javaPath.applyValueToPath("add", a, null);
-</pre></td>
-<td>
+  </pre></td>
+  <td>
 When null is a possible value, and JavaPath cannot make a choice between who methods with the same name
 then the @NoLabel annotation helps to exclude some conflicting methods from consideration
-</td>
+  </td>
 </tr>
 <!-- end of 5 -->
 
