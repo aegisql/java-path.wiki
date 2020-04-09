@@ -108,7 +108,7 @@ must be getters, i.e. return some values of non-primitive types. The last elemen
 is always a setter. Even if it returns any value it can be ignored.
 
 ### Syntax description
-<table>
+<table width="100%">
 <tr>
 <th>Classes hierarchy</th>
 <th>Path</th>
@@ -196,11 +196,22 @@ Use setter name with parentheses and value placeholder.
 </tr>
 
 <tr>
-<td colspan="3">
-There are two annotations in the JavaPath library that helps manage names used in the path statements.<br>
-<pre>@Label("name"[,more names]}</pre> - used to alternate name by which field or method is visible by the JavaPath<br>
-and<br>
-<pre>@NoLabel</pre> - excludes name from visibility. Helps to resolve name conflicts<br>
+<td><pre>
+@Label("name"[,more names])
+</pre></td>
+<td>
+used to alternate name by which field or method is visible by the JavaPath
+</td>
+<td rowspan="2">
+There are two annotations in the JavaPath library that helps manage names used in the path statements.
+</td>
+</tr>
+
+<td><pre>
+@NoLabel
+</pre></td>
+<td>
+excludes name from visibility. Helps to resolve name conflicts
 </td>
 </tr>
 
@@ -217,13 +228,11 @@ public static class A {
 </pre></td>
 <td><pre>
 "name"<br>
-"name()"<br>
 "first_name"<br>
-"first_name()"<br>
-"setName" -- original name is still visible
+"setName"<br>
 </pre></td>
 <td>
-Most trivial use case. Access field of the root element by it's name.
+Note that original name still can be used
 </td>
 </tr>
 <tr>
