@@ -185,19 +185,19 @@ Use setter name with parentheses and value placeholder.
 </table>
 
 #### Annotations
+There are two annotations in the JavaPath library that helps manage names used in the path statements
 
 <table>
-<tr colspan="2">
-<td>There are two annotations in the JavaPath library that helps manage names used in the path statements.</td>
-</tr>
 <tr>
   <td><pre>
 @Label("name"[,more names])
-  </pre></td>
+  </pre>
+  </td>
   <td>
 used to alternate name by which field or method is visible by the JavaPath
   </td>
 </tr>
+
 <tr>
   <td><pre>
 @NoLabel
