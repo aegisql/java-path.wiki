@@ -163,10 +163,14 @@ path | description
 #### Annotations
 ***
 There are two annotations in the JavaPath library that helps manage names used in the path statements
-```java
-@Label("name"[,more names]) //used to alternate name by which field or method is visible by the JavaPath
 
-@NoLabel //excludes name from visibility. Helps to resolve name conflicts
+Annotations can be applied to fields and methods
+```java
+//used to alternate name by which field or method is visible by the JavaPath
+@Label("name"[,more names]) 
+
+//excludes name from visibility. Helps to resolve name conflicts
+@NoLabel
 ```
 ***
 ```java
@@ -180,9 +184,10 @@ class A {
 ```
 path | description
 --- | ---
-```"name"``` |  
+```"name"``` | "name" overlaps with corresponding field name. Labeled method will have priority over the field 
 ```"first_name"``` |  
 ```"setName"``` | Note that original name still can be used
+***
 ```java
 class A {
     StringBuilder stringBuilder = new StringBuilder();
@@ -198,6 +203,7 @@ class A {
 path | description
 --- | ---
 ```javaPath.applyValueToPath("add", a, null);``` | When null is a possible value, and JavaPath cannot make a choice between who methods with the same name then the @NoLabel annotation helps to exclude some conflicting methods from consideration 
+***
 
 ### Usages
 JavaPath is used in the [Conveyor project](https://github.com/aegisql/conveyor/wiki). The SimpleConveyor uses JavaPath as message labels to deliver values into a complex builder structure.
