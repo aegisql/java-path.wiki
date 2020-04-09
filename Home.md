@@ -110,7 +110,7 @@ is always a setter. Even if it returns any value it can be ignored.
 ### Syntax description
 <table width="100%">
 <tr>
-<th>Classes hierarchy</th>
+<th>Classes and hierarchy</th>
 <th>Path</th>
 <th>Comment</th>
 </tr>
@@ -237,6 +237,31 @@ Note that original name still can be used
 </tr>
 <tr>
 <!-- end of 4 -->
+
+<!-- 5 -->
+<tr>
+<td rowspan="1"><pre>
+public static class A {
+    StringBuilder stringBuilder = new StringBuilder();
+    public void add(String str) {
+        stringBuilder.append(str == null ? "N/A" : str);
+    }
+    @NoLabel
+    public void add(Object val) {
+        stringBuilder.append(val);
+    }
+}
+</pre></td>
+<td><pre>
+javaPath.applyValueToPath("add", a, null);
+</pre></td>
+<td>
+When null is a possible value, and JavaPath cannot make a choice between who methods with the same name
+then the @NoLabel annotation helps to exclude some conflicting methods from consideration
+</td>
+</tr>
+<tr>
+<!-- end of 5 -->
 
 </table>
 
