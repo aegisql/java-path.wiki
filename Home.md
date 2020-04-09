@@ -66,7 +66,7 @@ public void setNameService(String name) {
 ```
 
 ### What is happening inside?
-JavaPath uses [https://www.oracle.com/technical-resources/articles/java/javareflection.html](Java Reflection API) to build a deep model of the root class. 
+JavaPath uses Java Reflection API https://www.oracle.com/technical-resources/articles/java/javareflection.html to build a deep model of the root class. 
 JavaPath language should be easy to understand to any Java developer, because it resembles very much
 traditional method or field call chaining in java. 
 ```java
