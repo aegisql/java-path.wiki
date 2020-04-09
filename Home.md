@@ -197,6 +197,7 @@ Use setter name with parentheses and value placeholder.
   <td>
 used to alternate name by which field or method is visible by the JavaPath
   </td>
+  <td></td>
 </tr>
 <tr>
   <td><pre>
@@ -205,6 +206,7 @@ used to alternate name by which field or method is visible by the JavaPath
   <td>
 excludes name from visibility. Helps to resolve name conflicts
   </td>
+  <td></td>
 </tr>
 
 <!-- 4 -->
