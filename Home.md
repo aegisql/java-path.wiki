@@ -235,7 +235,6 @@ public static class A {
 Note that original name still can be used
 </td>
 </tr>
-<tr>
 <!-- end of 4 -->
 
 <!-- 5 -->
