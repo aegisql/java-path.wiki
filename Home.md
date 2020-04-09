@@ -88,7 +88,7 @@ Let's talk about limitations. JavaPath is a language for inline deep data instan
 ### Some terminology
 * **The Path**. Dot delimited string where each element represents field, getter or setter methods 
 that can be found in the actual Java call chain
-* **Getters.** We call a _getter_ any method that returns any value other than 'void'
+* **Getters.** We call a _getter_ any method that returns any value other than 'void' or primitive type
 * **Setters.** We call a _setter_ any method, regardless of return type and number of parameters. Thus, any getter can be a setter too.
 * **Fields.** Think of a _field_ as about getter and setter method at the same place. Field can return value of itself and it can be assigned a value.
 
@@ -100,7 +100,7 @@ All elements
 
 a<sub>0</sub>.a<sub>1</sub>...a<sub>n-1</sub>
 
-must be getters, i.e. return some values of non-trivial types. The last element a<sub>n</sub>
+must be getters, i.e. return some values of non-primitive types. The last element a<sub>n</sub>
 is always a setter. Even if it returns any value it can be ignored.
 
 ### Usages
