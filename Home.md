@@ -187,6 +187,14 @@ path | description
 ```"name"``` | "name" overlaps with corresponding field name. Labeled method will have priority over the field 
 ```"first_name"``` |  
 ```"setName"``` | Note that original name still can be used
+
+Usage example:
+```java
+A a = new A();
+JavaPath jp = new JavaPath(A.class);
+jp("name", a, "John"); //JavaPath will call setName
+```
+
 ***
 ```java
 class A {
@@ -202,7 +210,15 @@ class A {
 ```
 path | description
 --- | ---
-```javaPath.applyValueToPath("add", a, null);``` | When null is a possible value, and JavaPath cannot make a choice between who methods with the same name then the @NoLabel annotation helps to exclude some conflicting methods from consideration 
+```"add"``` | When null is a possible value, and JavaPath cannot make a choice between who methods with the same name then the @NoLabel annotation helps to exclude some conflicting methods from consideration 
+
+Usage example:
+```java
+A a = new A();
+JavaPath jp = new JavaPath(A.class);
+jp.applyValueToPath("add", a, null);
+```
+
 ***
 
 ### Usages
