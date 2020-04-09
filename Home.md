@@ -187,7 +187,7 @@ Use setter name with parentheses and value placeholder.
 #### Annotations
 
 <table>
-<tr colspan="2">
+<tr colspan="3">
 <td>There are two annotations in the JavaPath library that helps manage names used in the path statements.</td>
 </tr>
 <tr>
