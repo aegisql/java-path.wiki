@@ -109,48 +109,25 @@ is always a setter. Even if it returns any value it can be ignored.
 
 ### Syntax description
 #### Fields
-<table>
-<!-- 1 -->
-<tr>
-<td rowspan="1"><pre>
+```java
 public static class A {
     String name;
 }
-</pre></td>
-<td><pre>
-"name"
-</pre></td>
-<td>
-Most trivial use case. Access field of the root element by it's name.
-</td>
-</tr>
-<tr>
-<!-- end of 1 -->
-
-<!-- 2 -->
-<tr>
-<td rowspan="1"><pre>
+```
+path | description
+--- | ---
+```"name"``` | Most trivial use case. Access field of the root element by it's name.
+```java
 public static class A {
     String name;
 }
 public static class B {
     A a;
 }
-</pre></td>
-<td><pre>
-"a.name"
-</pre></td>
-<td>
-Root object of class 'B' contains field 'a' of class 'A', which has a field 'name'
-</td>
-</tr>
-<tr>
-<!-- end of 2 -->
-
-<tr>
-<td colspan="3">Note that fields do not need to be public</td>
-</tr>
-</table>
+```
+path | description
+--- | ---
+```"a.name"``` | Root object of class 'B' contains field 'a' of class 'A', which has a field 'name'
 
 #### Methods
 
