@@ -26,14 +26,14 @@ Let's consider an example:
 
 We have the following class hierarchy. Class "B" has a field of class "A", which has a String field "name"
 ```java
-public class A {
+class A {
     String name;
     public void setName(String name) {
         this.name = name;
     }
 }
 
-public class B {
+class B {
     A a;
     public void setA(A a) {
         this.a = a;
@@ -110,7 +110,7 @@ is always a setter. Even if it returns any value it can be ignored.
 ### Syntax description
 #### Fields
 ```java
-public class A {
+class A {
     String name;
 }
 ```
@@ -118,10 +118,10 @@ path | description
 --- | ---
 ```"name"``` | Most trivial use case. Access field of the root element by it's name.
 ```java
-public class A {
+class A {
     String name;
 }
-public class B {
+class B {
     A a;
 }
 ```
@@ -130,36 +130,18 @@ path | description
 ```"a.name"``` | Root object of class 'B' contains field 'a' of class 'A', which has a field 'name'
 
 #### Methods
-
-<table>
-<!-- 3 -->
-<tr>
-  <td rowspan="2"><pre>
-public class A {
+```java
+class A {
     String name;
     public void setName(String name) {
         this.name = name;
     }
 }
-  </pre></td>
-  <td><pre>
-"setName"
-  </pre></td>
-  <td>
-Use setter name without parentheses and parameters. 
-  </td>
-</tr>
-
-<tr>
-  <td><pre>
-"setName($)"
-  </pre></td>
-  <td>
-Use setter name with parentheses and value placeholder. 
-  </td>
-</tr>
-<!-- end of 3 -->
-</table>
+```
+path | description
+--- | ---
+```"setName"``` | Use setter name without parentheses and parameters 
+```"setName($)"``` | Use setter name with parentheses and value placeholder
 
 #### Annotations
 There are two annotations in the JavaPath library that helps manage names used in the path statements
