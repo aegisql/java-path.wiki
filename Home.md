@@ -108,7 +108,7 @@ must be getters, i.e. return some values of non-primitive types. The last elemen
 is always a setter. Even if it returns any value it can be ignored.
 
 ### Syntax description
-<table style="width:800px">
+<table style="width:100%">
 <tr>
 <th>Classes and hierarchy</th>
 <th>Path</th>
