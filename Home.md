@@ -26,14 +26,14 @@ Let's consider an example:
 
 We have the following class hierarchy. Class "B" has a field of class "A", which has a String field "name"
 ```java
-public static class A {
+public class A {
     String name;
     public void setName(String name) {
         this.name = name;
     }
 }
 
-public static class B {
+public class B {
     A a;
     public void setA(A a) {
         this.a = a;
@@ -110,7 +110,7 @@ is always a setter. Even if it returns any value it can be ignored.
 ### Syntax description
 #### Fields
 ```java
-public static class A {
+public class A {
     String name;
 }
 ```
@@ -118,10 +118,10 @@ path | description
 --- | ---
 ```"name"``` | Most trivial use case. Access field of the root element by it's name.
 ```java
-public static class A {
+public class A {
     String name;
 }
-public static class B {
+public class B {
     A a;
 }
 ```
@@ -135,7 +135,7 @@ path | description
 <!-- 3 -->
 <tr>
   <td rowspan="2"><pre>
-public static class A {
+public class A {
     String name;
     public void setName(String name) {
         this.name = name;
