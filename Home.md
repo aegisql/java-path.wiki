@@ -148,6 +148,7 @@ public static class B {
 "a.name"
 </pre></td>
 <td>
+Root object of class 'B' contains field 'a' of class 'A', which has a field 'name'
 </td>
 </tr>
 <tr>
