@@ -178,8 +178,7 @@ class A {
 ```
 path | description
 --- | ---
-```javaPath.applyValueToPath("add", a, null);``` | When null is a possible value, and JavaPath cannot make a choice between who methods with the same name 
-then the @NoLabel annotation helps to exclude some conflicting methods from consideration 
+```javaPath.applyValueToPath("add", a, null);``` | When null is a possible value, and JavaPath cannot make a choice between who methods with the same name then the @NoLabel annotation helps to exclude some conflicting methods from consideration 
 
 ### Usages
 JavaPath is used in the [Conveyor project](https://github.com/aegisql/conveyor/wiki). The SimpleConveyor uses JavaPath as message labels to deliver values into a complex builder structure.
