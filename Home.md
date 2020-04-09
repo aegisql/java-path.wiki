@@ -118,6 +118,7 @@ class A {
 path | description
 --- | ---
 ```"name"``` | Most trivial use case. Access field of the root element by it's name.
+
 Usage example:
 ```java
 A a = new A();
@@ -137,13 +138,13 @@ class B {
 path | description
 --- | ---
 ```"a.name"``` | Root object of class 'B' contains field 'a' of class 'A', which has a field 'name'
+
 Usage example:
 ```java
 B b = new B();
 JavaPath jp = new JavaPath(B.class);
 jp("a.name", b, "John");
 ```
-
 #### Methods
 ```java
 class A {
