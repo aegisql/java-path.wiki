@@ -1,6 +1,9 @@
 # JavaPath
 JavaPath is a very simple inline script language and toolkit for deep Java object initialization.
 
+_NOTE:_ This is an early pre-release version of JavaPath and documentation. Might not reflect the latest changes.
+JavaPath syntax is also under development.
+
 ### Dependency. 
 Check for latest version at the [Maven Repository](https://mvnrepository.com/artifact/com.aegisql/java-path)
 ```xml
