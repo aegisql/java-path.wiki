@@ -4,19 +4,19 @@ JavaPath is a very simple inline script language and toolkit for deep Java objec
 _NOTE:_ This is an early pre-release version of JavaPath and documentation. Might not reflect the latest changes.
 JavaPath syntax is also under development.
 
-   * [JavaPath](#javapath)
-         * [Dependency.](#dependency)
-         * [Formal syntax](#formal-syntax)
-         * [What problems JavaPath solves?](#what-problems-javapath-solves)
-         * [What is happening inside?](#what-is-happening-inside)
-         * [Limitations](#limitations)
-         * [Some terminology](#some-terminology)
-      * [Syntax description](#syntax-description)
-         * [Basics](#basics)
-            * [Fields](#fields)
-            * [Methods](#methods)
-            * [Annotations](#annotations)
-         * [Usages](#usages)
+* [JavaPath](#javapath)
+  * [Dependency.](#dependency)
+  * [Formal syntax](#formal-syntax)
+  * [What problems JavaPath solves?](#what-problems-javapath-solves)
+  * [What is happening inside?](#what-is-happening-inside)
+  * [Limitations](#limitations)
+  * [Some terminology](#some-terminology)
+  * [Syntax description](#syntax-description)
+    * [Basics](#basics)
+      * [Fields](#fields)
+       * [Methods](#methods)
+       * [Annotations](#annotations)
+   * [Usages](#usages)
 
 ### Dependency. 
 Check for latest version at the [Maven Repository](https://mvnrepository.com/artifact/com.aegisql/java-path)
