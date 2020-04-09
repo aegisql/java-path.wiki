@@ -211,7 +211,7 @@ excludes name from visibility. Helps to resolve name conflicts
 <!-- 4 -->
 <table>
 <tr>
-  <td rowspan="1"><pre>
+  <td><pre>
 public static class A {
     String name;
     @Label({"name","first_name"})
@@ -223,7 +223,7 @@ public static class A {
   <td><pre>
 "name"<br>
 "first_name"<br>
-"setName"<br>
+"setName"
   </pre></td>
   <td>
 Note that original name still can be used
@@ -233,7 +233,7 @@ Note that original name still can be used
 
 <!-- 5 -->
 <tr>
-  <td rowspan="1"><pre>
+  <td><pre>
 public static class A {
     StringBuilder stringBuilder = new StringBuilder();
     public void add(String str) {
@@ -254,7 +254,6 @@ then the @NoLabel annotation helps to exclude some conflicting methods from cons
   </td>
 </tr>
 <!-- end of 5 -->
-
 </table>
 
 
