@@ -260,7 +260,6 @@ When null is a possible value, and JavaPath cannot make a choice between who met
 then the @NoLabel annotation helps to exclude some conflicting methods from consideration
 </td>
 </tr>
-<tr>
 <!-- end of 5 -->
 
 </table>
