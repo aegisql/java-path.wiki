@@ -174,6 +174,12 @@ path | description
 ```"setName"``` | Use setter name without parentheses and parameters 
 ```"setName($)"``` | Use setter name with parentheses and value placeholder
 
+Usage example:
+```java
+A a = new A();
+JavaPath jp = new JavaPath(A.class);
+jp("setName", a, "John");
+```
 #### Annotations
 ***
 There are two annotations in the JavaPath library that helps manage names used in the path statements
@@ -232,17 +238,14 @@ A a = new A();
 JavaPath jp = new JavaPath(A.class);
 jp.applyValueToPath("add", a, null);
 ```
-
 ***
-
 ### Usages
 JavaPath is used in the [Conveyor project](https://github.com/aegisql/conveyor/wiki). The SimpleConveyor uses JavaPath as message labels to deliver values into a complex builder structure.
-
+***
 _Copyright (C) AEGIS DATA SOLUTIONS,LLC, 2020_
 
 Author: Mikhail Teplitskiy
 [LinkedIn Profile](https://www.linkedin.com/in/mikhail-teplitskiy-a0997b)
-
 
 This software is free. Use it at your own risk. Feel free to copy and distribute it. Just keep copyright and author information. 
 [The Apache Software License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt)
