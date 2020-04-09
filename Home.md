@@ -108,7 +108,7 @@ must be getters, i.e. return some values of non-primitive types. The last elemen
 is always a setter. Even if it returns any value it can be ignored.
 
 ### Syntax description
-<table width="100%">
+<table style="width:800px">
 <tr>
 <th>Classes and hierarchy</th>
 <th>Path</th>
@@ -188,6 +188,7 @@ Use setter name without parentheses and parameters.
   <td>
 Use setter name with parentheses and value placeholder. 
   </td>
+  <td></td>
 </tr>
 <!-- end of 3 -->
 
