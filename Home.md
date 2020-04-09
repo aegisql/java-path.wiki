@@ -16,7 +16,7 @@ https://github.com/aegisql/java-path/blob/master/src/main/javacc/JavaPath.jjt
 
 ### What problems JavaPath solves?
 In message driven applications you often need to deliver some piece of information to a certain destination, 
-which can be deeply hidden in a very complex data model. Practically speaking, this destination is a field or container in a nested class hierarchy. Sender of the data is aware about this structure, but it can know nothing about it's state on the recipients side. To assign properly value to the desired field all intermediate fields must be properly instantiated, and all getters must return right non null values.
+which can be deeply hidden in a very complex data model. Practically speaking, this destination is a field or container in a nested class hierarchy. Sender of the data is aware about this structure, but it can know nothing about it's state on the recipients side. To assign value to the desired field all intermediate fields must exist and all getters must return right non null values.
 
 Let's consider an example:
 
@@ -41,7 +41,7 @@ public static class B {
 ```
 If you need to set a name in the "a" field you have to write something like this:
 ```java
-private B b = new B();
+B b = new B();
 
 ....
 public void setNameService(String name) {
@@ -56,8 +56,8 @@ the more job has to be done to keep code safe and sound.
 
 What if we can automate the process? With Java Path you can script the initialization in a declarative style.
 ```java
-private B root = new B(); //Instance of the root object
-private JavaPath javaPath = new JavaPath(B.class); //JavaPath needs a root class to build the model
+B root = new B(); //Instance of the root object
+JavaPath javaPath = new JavaPath(B.class); //JavaPath needs a root class to build the model
 
 ....
 public void setNameService(String name) {
@@ -80,3 +80,7 @@ b.getA().setName(name);
 //and, in many cases, you do not need any methods to reach the fields
 "a.name"
 ```
+Parser splits the query into tokens separated by 'dots' and then consider every token as either a field or a method name in the call hierarchy.
+
+### Limitations
+Let's talk about limitations. JavaPath is a language for inline deep data instantiation. It has no controls, such as "if" or "for" operators in Java. [Almost] everything you can achieve by calling chained methods in Java can be also achieved by writing a JavaPath query. But, if you have to make any decision in the middle of this chain, it must be hidden inside a method call itself. Other limitation is the same why we not using call chaining in Java every time. If method calls must be parametrized, and those parameters are not trivial values, requiring some not trivial instantiation by themselves, then the chained call becomes a heavy and fragile construction we trying to avoid.
