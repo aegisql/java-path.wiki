@@ -193,6 +193,9 @@ Use setter name with parentheses and value placeholder.
 
 <tr>
 <th colspan="3">Annotations</th>
+</tr>
+
+<tr>
 <td colspan="3">
 There are two annotations in the JavaPath library that helps manage names used in the path statements.<br>
 <pre>@Label("name"[,more names]}</pre> - used to alternate name by which field or method is visible by the JavaPath<br>
