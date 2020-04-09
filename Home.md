@@ -187,7 +187,7 @@ Use setter name with parentheses and value placeholder.
 #### Annotations
 
 <table>
-<tr colspan="3">
+<tr colspan="2">
 <td>There are two annotations in the JavaPath library that helps manage names used in the path statements.</td>
 </tr>
 <tr>
@@ -197,7 +197,6 @@ Use setter name with parentheses and value placeholder.
   <td>
 used to alternate name by which field or method is visible by the JavaPath
   </td>
-  <td></td>
 </tr>
 <tr>
   <td><pre>
@@ -206,10 +205,11 @@ used to alternate name by which field or method is visible by the JavaPath
   <td>
 excludes name from visibility. Helps to resolve name conflicts
   </td>
-  <td></td>
 </tr>
+</table>
 
 <!-- 4 -->
+<table>
 <tr>
   <td rowspan="1"><pre>
 public static class A {
