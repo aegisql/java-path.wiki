@@ -188,7 +188,6 @@ Use setter name without parentheses and parameters.
   <td>
 Use setter name with parentheses and value placeholder. 
   </td>
-  <td></td>
 </tr>
 <!-- end of 3 -->
 
