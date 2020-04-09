@@ -85,6 +85,17 @@ Parser splits the query into tokens separated by 'dots' and then consider every 
 ### Limitations
 Let's talk about limitations. JavaPath is a language for inline deep data instantiation. It has no controls, such as "if" or "for" operators in Java. [Almost] everything you can achieve by calling chained methods in Java can be also achieved by writing a JavaPath query. But, if you have to make any decision in the middle of this chain, it must be hidden inside a method call itself. Other limitation is the same why we not using call chaining in Java every time. If method calls must be parametrized, and those parameters are not trivial values, requiring some not trivial instantiation by themselves, then the chained call becomes a heavy and fragile construction we trying to avoid.
 
+### Some terminology
+* **Getters.** We call a _getter_ any method that returns any value other than 'void'
+* **Setters.** We call a _setter_ any method, regardless of return type and number of parameters. 
+* **Fields.** Think of a _field_ as about getter and setter method at the same place.
+
+In the call chain 
+```java
+a<sub>0</sub>.a<sub>1</sub>...a<sub>n</sub>
+```
+
+
 ### Usages
 JavaPath is used in the Conveyor project [https://github.com/aegisql/conveyor/wiki](Conveyor. The SimpleConveyor uses JavaPath as message labels to deliver values into a complex builder structure.
 
