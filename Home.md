@@ -107,6 +107,33 @@ a<sub>0</sub>.a<sub>1</sub>...a<sub>n-1</sub>
 must be getters, i.e. return some values of non-primitive types. The last element a<sub>n</sub>
 is always a setter. Even if it returns any value it can be ignored.
 
+### Syntax description
+<table>
+<tr>
+<th>Classes hierarchy</th>
+<th>Path</th>
+<th>Comment</th>
+</tr>
+<tr>
+<th colspan="3">Fields</th>
+</tr>
+
+<tr>
+<td rowspan="1"><pre>
+public static class A {
+    String name;
+}
+</pre></td>
+<td><pre>
+"name"
+</pre></td>
+<td>Most trivial use case. Access field of the root element by it's name</td>
+</tr>
+<tr>
+
+</table>
+
+
 ### Usages
 JavaPath is used in the [Conveyor project](https://github.com/aegisql/conveyor/wiki). The SimpleConveyor uses JavaPath as message labels to deliver values into a complex builder structure.
 
