@@ -104,7 +104,7 @@ must be getters, i.e. return some values of non-trivial types. The last element 
 is always a setter. Even if it returns any value it can be ignored.
 
 ### Usages
-JavaPath is used in the Conveyor project [https://github.com/aegisql/conveyor/wiki](Conveyor. The SimpleConveyor uses JavaPath as message labels to deliver values into a complex builder structure.
+JavaPath is used in the Conveyor project [https://github.com/aegisql/conveyor/wiki](Conveyor). The SimpleConveyor uses JavaPath as message labels to deliver values into a complex builder structure.
 
 _Copyright (C) AEGIS DATA SOLUTIONS,LLC, 2020_
 
