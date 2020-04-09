@@ -16,7 +16,7 @@ Check for latest version at the [Maven Repository](https://mvnrepository.com/art
 The [README](https://github.com/aegisql/java-path/blob/master/README.md) file contains build instructions.
 
 ### Formal syntax
-https://github.com/aegisql/java-path/blob/master/src/main/javacc/JavaPath.jjt
+The latest version of the JavaPath syntax - [JavaPath.jjt](https://github.com/aegisql/java-path/blob/master/src/main/javacc/JavaPath.jjt)
 
 ### What problems JavaPath solves?
 In message driven applications you often need to deliver some piece of information to a certain destination, 
