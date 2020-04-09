@@ -90,7 +90,7 @@ Let's talk about limitations. JavaPath is a language for inline deep data instan
 that can be found in the call chain 
 * **Getters.** We call a _getter_ any method that returns any value other than 'void'
 * **Setters.** We call a _setter_ any method, regardless of return type and number of parameters. Thus, any getter can be a setter too.
-* **Fields.** Think of a _field_ as about getter and setter method at the same place.
+* **Fields.** Think of a _field_ as about getter and setter method at the same place. Field can return value of itself and it can be assigned a value.
 
 In the call path 
 
