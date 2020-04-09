@@ -182,11 +182,11 @@ Use setter name with parentheses and value placeholder.
   </td>
 </tr>
 <!-- end of 3 -->
+</table>
 
-<tr>
-  <th colspan="3">Annotations</th>
-</tr>
+#### Annotations
 
+<table>
 <tr>
   <td><pre>
 @Label("name"[,more names])
