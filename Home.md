@@ -191,6 +191,16 @@ Use setter name with parentheses and value placeholder.
 </tr>
 <!-- end of 3 -->
 
+<tr>
+<th colspan="3">Anotations</th>
+<td colspan="3">
+There are two annotations in the JavaPath library that helps manage names used in the path statements.<br>
+<pre>@Label({"name"[,more names]})</pre><br>
+and<br>
+<pre>@NoLabel</pre>
+</td>
+</tr>
+
 </table>
 
 
