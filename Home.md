@@ -56,15 +56,27 @@ the more job has to be done to keep code safe and sound.
 
 What if we can automate the process? With Java Path you can script the initialization in a declarative style.
 ```java
-private B b = new B();
-private JavaPath javaPath = new JavaPath(B.class);
+private B root = new B(); //Instance of the root object
+private JavaPath javaPath = new JavaPath(B.class); //JavaPath needs a root class to build the model
 
 ....
 public void setNameService(String name) {
-    javaPath.applyValueToPath("getA.setName", b, "John");
+    javaPath.applyValueToPath("getA.setName", root, "John");
 }
 ```
 
 ### What is happening inside?
 JavaPath uses Java Reflection API to build a deep model of the root class. 
-
+JavaPath language should be easy to understand to any Java developer, because it resembles very much
+traditional method or field call chaining in java. 
+```java
+//Java method chain call
+b.getA().setName(name);
+//identical JavaPath
+"getA().setName($)"
+//More:
+//in JavaPath you can omit empty parentheses
+"getA.setName"
+//and, in many cases, you do not need any methods to reach the fields
+"a.name"
+```
