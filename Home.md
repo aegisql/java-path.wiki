@@ -145,28 +145,11 @@ path | description
 
 #### Annotations
 There are two annotations in the JavaPath library that helps manage names used in the path statements
+```java
+@Label("name"[,more names]) //used to alternate name by which field or method is visible by the JavaPath
 
-<table>
-<tr>
-  <td><pre>
-@Label("name"[,more names])
-  </pre>
-  </td>
-  <td>
-used to alternate name by which field or method is visible by the JavaPath
-  </td>
-</tr>
-
-<tr>
-  <td><pre>
-@NoLabel
-  </pre></td>
-  <td>
-excludes name from visibility. Helps to resolve name conflicts
-  </td>
-</tr>
-</table>
-
+@NoLabel //excludes name from visibility. Helps to resolve name conflicts
+```
 <!-- 4 -->
 <table>
 <tr>
