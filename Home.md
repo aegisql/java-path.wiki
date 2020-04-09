@@ -192,14 +192,39 @@ Use setter name with parentheses and value placeholder.
 <!-- end of 3 -->
 
 <tr>
-<th colspan="3">Anotations</th>
+<th colspan="3">Annotations</th>
 <td colspan="3">
 There are two annotations in the JavaPath library that helps manage names used in the path statements.<br>
-<pre>@Label({"name"[,more names]})</pre><br>
+<pre>@Label("name"[,more names]}</pre> - used to alternate name by which field or method is visible by the JavaPath<br>
 and<br>
-<pre>@NoLabel</pre>
+<pre>@NoLabel</pre> - excludes name from visibility. Helps to resolve name conflicts<br>
 </td>
 </tr>
+
+<!-- 4 -->
+<tr>
+<td rowspan="1"><pre>
+public static class A {
+    String name;
+    @Label({"name","first_name"})
+    public void setName(String name) {
+        this.name = name;
+    }
+}
+</pre></td>
+<td><pre>
+"name"<br>
+"name()"<br>
+"first_name"<br>
+"first_name()"<br>
+"setName" -- original name is still visible
+</pre></td>
+<td>
+Most trivial use case. Access field of the root element by it's name.
+</td>
+</tr>
+<tr>
+<!-- end of 4 -->
 
 </table>
 
