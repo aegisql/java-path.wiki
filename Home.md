@@ -2,7 +2,7 @@
 JavaPath is a very simple inline script language and toolkit for deep Java object initialization.
 
 ### Dependency. 
-Check for latest version at https://mvnrepository.com/artifact/com.aegisql/java-path
+Check for latest version at [Maven Repository](https://mvnrepository.com/artifact/com.aegisql/java-path)
 ```xml
 <dependency>
     <groupId>com.aegisql</groupId>
@@ -66,7 +66,7 @@ public void setNameService(String name) {
 ```
 
 ### What is happening inside?
-JavaPath uses Java Reflection API https://www.oracle.com/technical-resources/articles/java/javareflection.html to build a deep model of the root class. 
+JavaPath uses [Java Reflection API](https://www.oracle.com/technical-resources/articles/java/javareflection.html) to build a deep model of the root class. 
 JavaPath language should be easy to understand to any Java developer, because it resembles very much
 traditional method or field call chaining in java. 
 ```java
@@ -104,7 +104,7 @@ must be getters, i.e. return some values of non-trivial types. The last element 
 is always a setter. Even if it returns any value it can be ignored.
 
 ### Usages
-JavaPath is used in the Conveyor project [https://github.com/aegisql/conveyor/wiki](Conveyor). The SimpleConveyor uses JavaPath as message labels to deliver values into a complex builder structure.
+JavaPath is used in the [Conveyor project](https://github.com/aegisql/conveyor/wiki). The SimpleConveyor uses JavaPath as message labels to deliver values into a complex builder structure.
 
 _Copyright (C) AEGIS DATA SOLUTIONS,LLC, 2020_
 
