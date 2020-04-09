@@ -110,6 +110,7 @@ is always a setter. Even if it returns any value it can be ignored.
 ## Syntax description
 ### Basics
 #### Fields
+***
 ```java
 class A {
     String name;
@@ -126,7 +127,6 @@ JavaPath jp = new JavaPath(A.class);
 jp("name", a, "John");
 ```
 ***
-
 ```java
 class A {
     String name;
@@ -146,6 +146,7 @@ JavaPath jp = new JavaPath(B.class);
 jp("a.name", b, "John");
 ```
 #### Methods
+***
 ```java
 class A {
     String name;
@@ -160,12 +161,14 @@ path | description
 ```"setName($)"``` | Use setter name with parentheses and value placeholder
 
 #### Annotations
+***
 There are two annotations in the JavaPath library that helps manage names used in the path statements
 ```java
 @Label("name"[,more names]) //used to alternate name by which field or method is visible by the JavaPath
 
 @NoLabel //excludes name from visibility. Helps to resolve name conflicts
 ```
+***
 ```java
 class A {
     String name;
