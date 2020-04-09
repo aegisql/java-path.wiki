@@ -86,7 +86,7 @@ Parser splits the query into tokens separated by 'dots' and then consider every 
 Let's talk about limitations. JavaPath is a language for inline deep data instantiation. It has no controls, such as "if" or "for" operators in Java. [Almost] everything you can achieve by calling chained methods in Java can be also achieved by writing a JavaPath query. But, if you have to make any decision in the middle of this chain, it must be hidden inside a method call itself. Other limitation is the same why we not using call chaining in Java every time. If method calls must be parametrized, and those parameters are not trivial values, requiring some not trivial instantiation by themselves, then the chained call becomes a heavy and fragile construction we trying to avoid.
 
 ### Some terminology
-* **THe Path**. Dot delimited string where each element represents field, getter or setter methods 
+* **The Path**. Dot delimited string where each element represents field, getter or setter methods 
 that can be found in the call chain 
 * **Getters.** We call a _getter_ any method that returns any value other than 'void'
 * **Setters.** We call a _setter_ any method, regardless of return type and number of parameters. Thus, any getter can be a setter too.
