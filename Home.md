@@ -16,7 +16,7 @@ https://github.com/aegisql/java-path/blob/master/src/main/javacc/JavaPath.jjt
 
 ### What problems JavaPath solves?
 In message driven applications you often need to deliver some piece of information to a certain destination, 
-which can be deeply hidden in a very complex data model. Practically speaking, this destination is a field or container in a nested class hierarchy. Sender of the data is aware about this structure, but it can know nothing about it's state on the recipients side. To assign value to the desired field all intermediate fields must exist and all getters must return right non null values.
+which can be deeply hidden in a very complex data model. Practically speaking, this destination is a field,  container or setter method in a nested class hierarchy. Sender of the data is aware about this structure, but it can know nothing about it's state on the recipients side. To assign value to the desired field all intermediate fields must exist and all getters must return right non null values.
 
 Let's consider an example:
 
