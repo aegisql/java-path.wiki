@@ -108,16 +108,8 @@ must be getters, i.e. return some values of non-primitive types. The last elemen
 is always a setter. Even if it returns any value it can be ignored.
 
 ### Syntax description
-<table style="width:100%">
-<tr>
-<th>Classes and hierarchy</th>
-<th>Path</th>
-<th>Comment</th>
-</tr>
-<tr>
-<th colspan="3">Fields</th>
-</tr>
-
+#### Fields
+<table>
 <!-- 1 -->
 <tr>
 <td rowspan="1"><pre>
@@ -158,11 +150,11 @@ Root object of class 'B' contains field 'a' of class 'A', which has a field 'nam
 <tr>
 <td colspan="3">Note that fields do not need to be public</td>
 </tr>
+</table>
 
-<tr>
-<th colspan="3">Methods</th>
-</tr>
+#### Methods
 
+<table>
 <!-- 3 -->
 <tr>
   <td rowspan="2"><pre>
