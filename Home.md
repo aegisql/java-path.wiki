@@ -14,8 +14,11 @@ JavaPath syntax is also under development.
   * [Syntax description](#syntax-description)
     * [Basics](#basics)
       * [Fields](#fields)
-       * [Methods](#methods)
-       * [Annotations](#annotations)
+      * [Methods](#methods)
+      * [Annotations](#annotations)
+    * [Parameters](#parameters)
+    * [Back References](#back-references)
+    * [Multiple Values](#multiple-values)
    * [Usages](#usages)
 
 ### Dependency. 
@@ -238,6 +241,12 @@ A a = new A();
 JavaPath jp = new JavaPath(A.class);
 jp.applyValueToPath("add", a, null);
 ```
+***
+### Parameters
+***
+### Back References
+***
+### Multiple Values
 ***
 ### Usages
 JavaPath is used in the [Conveyor project](https://github.com/aegisql/conveyor/wiki). The SimpleConveyor uses JavaPath as message labels to deliver values into a complex builder structure.
