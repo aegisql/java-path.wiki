@@ -19,6 +19,7 @@ JavaPath syntax is also under development.
     * [Parameters](#parameters)
     * [Back References](#back-references)
     * [Multiple Values](#multiple-values)
+  * [API](#api)
    * [Usages](#usages)
 
 ### Dependency. 
@@ -247,6 +248,8 @@ jp.applyValueToPath("add", a, null);
 ### Back References
 ***
 ### Multiple Values
+***
+## API
 ***
 ### Usages
 JavaPath is used in the [Conveyor project](https://github.com/aegisql/conveyor/wiki). The SimpleConveyor uses JavaPath as message labels to deliver values into a complex builder structure.
