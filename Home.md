@@ -191,16 +191,16 @@ There are two annotations in the JavaPath library that helps manage names used i
 Annotations can be applied to fields and methods
 ```java
 //used to alternate name by which field or method is visible by the JavaPath
-@Label("name"[,more names]) 
+@PathElement("name"[,more names]) 
 
 //excludes name from visibility. Helps to resolve name conflicts
-@NoLabel
+@NoPathElement
 ```
 ***
 ```java
 class A {
     String name;
-    @Label({"name","first_name"})
+    @PathElement({"name","first_name"})
     public void setName(String name) {
         this.name = name;
     }
