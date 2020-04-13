@@ -200,7 +200,7 @@ Annotations can be applied to fields and methods
 ```java
 class A {
     String name;
-    @PathElement({"name","first_name"})
+    @PathElement("name","first_name")
     public void setName(String name) {
         this.name = name;
     }
