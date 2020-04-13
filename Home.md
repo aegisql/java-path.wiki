@@ -226,7 +226,7 @@ class A {
     public void add(String str) {
         stringBuilder.append(str == null ? "N/A" : str);
     }
-    @NoLabel
+    @NoPathElement
     public void add(Object val) {
         stringBuilder.append(val);
     }
@@ -234,7 +234,7 @@ class A {
 ```
 path | description
 --- | ---
-```"add"``` | When null is a possible value, and JavaPath cannot make a choice between two methods with the same name then the @NoLabel annotation helps to exclude some conflicting methods from consideration 
+```"add"``` | When null is a possible value, and JavaPath cannot make a choice between two methods with the same name then the @NoPathElement annotation helps to exclude some conflicting methods from consideration 
 
 Usage example:
 ```java
