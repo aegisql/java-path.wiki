@@ -1,5 +1,5 @@
 # JavaPath
-JavaPath is a very simple inline script language and toolkit for deep Java object initialization.
+JavaPath is a very simple inline script language and toolkit for deep Java object initialization and evaluation.
 
 _NOTE:_ This is an early pre-release version of JavaPath and documentation. Might not reflect the latest changes.
 JavaPath syntax is also under development.
@@ -20,6 +20,7 @@ JavaPath syntax is also under development.
     * [Back References](#back-references)
     * [Multiple Values](#multiple-values)
   * [API](#api)
+    * [Class Registry](#class-registry)
    * [Usages](#usages)
 
 ### Dependency. 
@@ -37,8 +38,12 @@ The [README](https://github.com/aegisql/java-path/blob/master/README.md) file co
 The latest version of the JavaPath syntax - [JavaPath.jjt](https://github.com/aegisql/java-path/blob/master/src/main/javacc/JavaPath.jjt)
 
 ### What problems JavaPath solves?
-In message driven applications you often need to deliver some piece of information to a certain destination, 
-which can be deeply hidden in a very complex data model. Practically speaking, this destination is a field,  container or setter method in a nested class hierarchy. Sender of the data is aware about this structure, but it can know nothing about it's state on the recipients side. To assign value to the desired field all intermediate fields must exist and all getters must return right non null values.
+In message driven applications you often need to evaluate some randomly parametrized chain of method calls, 
+or deliver a piece of information to certain destination, 
+which can be deeply hidden in a very complex data model. Practically speaking, this destination is a field,  
+container or setter method in a nested class hierarchy. Sender of the data is aware about this structure, 
+but it can know nothing about it's state on the recipients side. To assign value to the desired field 
+all intermediate fields must exist and all getters must return right non null values. 
 
 Let's consider an example:
 
@@ -103,16 +108,28 @@ b.getA().setName(name);
 "a.name"
 ```
 Parser splits the query into tokens separated by 'dots' and then consider every token as either a field or a method name in the call hierarchy.
+If field is missing, JavaPath will make some attempts to instantiate it, using default or parametrized constructors,
+existing or provided by user factory methods.
 
 ### Limitations
-Let's talk about limitations. JavaPath is a language for inline deep data instantiation. It has no controls, such as "if" or "for" operators in Java. [Almost] everything you can achieve by calling chained methods in Java can be also achieved by writing a JavaPath query. But, if you have to make any decision in the middle of this chain, it must be hidden inside a method call itself. Other limitation is the same why we not using call chaining in Java every time. If method calls must be parametrized, and those parameters are not trivial values, requiring some not trivial instantiation by themselves, then the chained call becomes a heavy and fragile construction we trying to avoid.
+Let's talk about limitations. JavaPath is a language for inline deep data instantiation. 
+It has no controls, such as "if" or "for" operators in Java. [Almost] everything you can achieve by calling 
+chained methods in Java can be also achieved by writing a JavaPath query. 
+But, if you have to make any decision in the middle of this chain, it must be hidden inside method calls.
+Other limitation is the same why we not using call chaining in Java every time. 
+If method calls must be parametrized, and those parameters are not trivial values, 
+requiring some not trivial instantiation by themselves, then the chained call becomes a heavy and fragile construction 
+we trying to avoid.
 
 ### Some terminology
 * **The Path**. Dot delimited string where each element represents field, getter or setter methods 
 that can be found in the actual Java call chain
+* **Type**. Fully-qualified Java class name or class name short alias.
+e.g. java.lang.Integer can be also referred as Integer, Int ot I 
 * **Getters.** We call a _getter_ any method that returns any value other than 'void' or primitive type
 * **Setters.** We call a _setter_ any method, regardless of return type and number of parameters. Thus, any getter can be a setter too.
-* **Fields.** Think of a _field_ as about getter and setter method at the same place. Field can return value of itself and it can be assigned a value.
+* **Fields.** Think of a _field_ as about getter and setter method at the same place. 
+Field can return its own value, and it can be assigned a value. 
 
 In the call path 
 
@@ -142,7 +159,10 @@ Usage example:
 ```java
 A a = new A();
 JavaPath jp = new JavaPath(A.class);
-jp("name", a, "John");
+jp.applyValueToPath("name", a, "John");
+
+//same as
+a.name = "John";
 ```
 ***
 ```java
@@ -161,7 +181,10 @@ Usage example:
 ```java
 B b = new B();
 JavaPath jp = new JavaPath(B.class);
-jp("a.name", b, "John");
+jp.applyValueToPath("a.name", b, "John");
+
+//same as
+b.a.name = "John";
 ```
 #### Methods
 ***
@@ -182,7 +205,10 @@ Usage example:
 ```java
 A a = new A();
 JavaPath jp = new JavaPath(A.class);
-jp("setName", a, "John");
+jp.applyValueToPath("setName", a, "John");
+
+//same as
+a.setName("John");
 ```
 #### Annotations
 ***
@@ -216,7 +242,7 @@ Usage example:
 ```java
 A a = new A();
 JavaPath jp = new JavaPath(A.class);
-jp("name", a, "John"); //JavaPath will call setName
+jp.applyValueToPath("name", a, "John"); //JavaPath will call setName
 ```
 
 ***
@@ -234,22 +260,41 @@ class A {
 ```
 path | description
 --- | ---
-```"add"``` | When null is a possible value, and JavaPath cannot make a choice between two methods with the same name then the @NoPathElement annotation helps to exclude some conflicting methods from consideration 
+```"add"``` | Sometimes JavaPath cannot make a choice between two methods with the same name and mutually assignable parameter types. Then the @NoPathElement annotation helps to exclude some conflicting methods from consideration 
 
 Usage example:
 ```java
 A a = new A();
 JavaPath jp = new JavaPath(A.class);
 jp.applyValueToPath("add", a, null);
+
+//same as
+a.add((String)null);
 ```
 ***
 ### Parameters
+Calls of Getters, Setters and even Fields can be parametrized
 ***
 ### Back References
+Value of the root object and all values returned by getters can be used as parameters in the next calls
+in the path chain. Format of the back reference - #[number]* Root object is #0 or just #
+
+In the example
+```java
+jp.applyValueToPath("a.b.c", obj, "VALUE");
+// obj -> #0 or #
+// a -> #1
+// b -> #2
+// c -> #3
+```
 ***
 ### Multiple Values
+In previous examples we applied only one parameter to the last element in the path. You can pass as many parameters as you need.
+In this case they must be explicitly indicated in the path element parameter list. Format of the value reference - 
+$[number]* First value is $0, etc. If you have only one parameter, 0 in $0 can be omitted.
 ***
 ## API
+### Class Registry
 ***
 ### Usages
 JavaPath is used in the [Conveyor project](https://github.com/aegisql/conveyor/wiki). The SimpleConveyor uses JavaPath as message labels to deliver values into a complex builder structure.
