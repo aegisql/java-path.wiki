@@ -125,11 +125,11 @@ we trying to avoid.
 * **The Path**. Dot delimited string where each element represents field, getter or setter methods 
 that can be found in the actual Java call chain
 * **Type**. Fully-qualified Java class name or class name short alias.
-e.g. java.lang.Integer can be also referred as Integer, Int ot I 
+e.g. java.lang.Integer can be also referred as Integer, Int or I 
 * **Getters.** We call a _getter_ any method that returns any value other than 'void' or primitive type
 * **Setters.** We call a _setter_ any method, regardless of return type and number of parameters. Thus, any getter can be a setter too.
 * **Fields.** Think of a _field_ as about getter and setter method at the same place. 
-Field can return its own value, and it can be assigned a value. 
+Field can return its own value, and it can be assigned a value. Instantiation of the field can be parametrized.
 
 In the call path 
 
