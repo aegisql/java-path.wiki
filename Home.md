@@ -29,7 +29,7 @@ Check for latest version at the [Maven Repository](https://mvnrepository.com/art
 <dependency>
     <groupId>com.aegisql</groupId>
     <artifactId>java-path</artifactId>
-    <version>0.0.2</version>
+    <version>0.1.0</version>
 </dependency>
 ```
 The [README](https://github.com/aegisql/java-path/blob/master/README.md) file contains build instructions.
@@ -88,7 +88,7 @@ JavaPath javaPath = new JavaPath(B.class); //JavaPath needs a root class to buil
 
 ....
 public void setNameService(String name) {
-    javaPath.applyValueToPath("getA.setName", root, "John");
+    javaPath.evalPath("getA.setName", root, "John");
 }
 ```
 
@@ -159,7 +159,7 @@ Usage example:
 ```java
 A a = new A();
 JavaPath jp = new JavaPath(A.class);
-jp.applyValueToPath("name", a, "John");
+jp.evalPath("name", a, "John");
 
 //same as
 a.name = "John";
@@ -181,7 +181,7 @@ Usage example:
 ```java
 B b = new B();
 JavaPath jp = new JavaPath(B.class);
-jp.applyValueToPath("a.name", b, "John");
+jp.evalPath("a.name", b, "John");
 
 //same as
 b.a.name = "John";
@@ -205,7 +205,7 @@ Usage example:
 ```java
 A a = new A();
 JavaPath jp = new JavaPath(A.class);
-jp.applyValueToPath("setName", a, "John");
+jp.evalPath("setName", a, "John");
 
 //same as
 a.setName("John");
@@ -242,7 +242,7 @@ Usage example:
 ```java
 A a = new A();
 JavaPath jp = new JavaPath(A.class);
-jp.applyValueToPath("name", a, "John"); //JavaPath will call setName
+jp.evalPath("name", a, "John"); //JavaPath will call setName
 ```
 
 ***
@@ -266,7 +266,7 @@ Usage example:
 ```java
 A a = new A();
 JavaPath jp = new JavaPath(A.class);
-jp.applyValueToPath("add", a, null);
+jp.evalPath("add", a, null);
 
 //same as
 a.add((String)null);
@@ -281,7 +281,7 @@ in the path chain. Format of the back reference - #[number]* Root object is #0 o
 
 In the example
 ```java
-jp.applyValueToPath("a.b.c", obj, "VALUE");
+jp.evalPath("a.b.c", obj, "VALUE");
 // obj -> #0 or #
 // a -> #1
 // b -> #2
