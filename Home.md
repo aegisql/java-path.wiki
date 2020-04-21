@@ -31,7 +31,7 @@ Check for latest version at the [Maven Repository](https://mvnrepository.com/art
 <dependency>
     <groupId>com.aegisql</groupId>
     <artifactId>java-path</artifactId>
-    <version>0.1.0</version>
+    <version>0.1.1</version>
 </dependency>
 ```
 The [README](https://github.com/aegisql/java-path/blob/master/README.md) file contains build instructions.
