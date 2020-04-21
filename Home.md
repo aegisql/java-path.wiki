@@ -311,6 +311,8 @@ public static class A {
 path | description
 --- | ---
 ```"(HashMap map).put(firstName)"``` | JavaPath cannot instantiate field map without a hint  
+```"(java.util.HashMap map).put(firstName)"``` | fully qualified name can be used, but it is usually too long  
+```"(map map).put(firstName)"``` | and can be substituted with a shorter alias. JavaPath sets some short names for popular types
 
 ***
 ### Back References
