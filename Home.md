@@ -17,6 +17,8 @@ JavaPath syntax is also under development.
       * [Methods](#methods)
       * [Annotations](#annotations)
     * [Parameters](#parameters)
+      * [Call Parameters](#call-parameters)
+      * [Path Element Type](#path-element-type)
     * [Back References](#back-references)
     * [Multiple Values](#multiple-values)
   * [API](#api)
@@ -273,7 +275,43 @@ a.add((String)null);
 ```
 ***
 ### Parameters
-Calls of Getters, Setters and even Fields can be parametrized
+#### Call Parameters
+Calls of path elements - Getters, Setters and even Fields can be parametrized.
+```java
+public static class A {
+    StringBuilder stringBuilder;
+}
+```
+path | description
+--- | ---
+```"stringBuilder(John).append(' ').append"``` | Field can be initialized with parametrized constructor or static factory method
+Usage example:
+```java
+A a = new A();
+JavaPath pathUtils = new JavaPath(A.class);
+pathUtils.evalPath("stringBuilder(John).append(' ').append", a, "Silver");
+
+//same as
+a.stringBuilder = new StringBuilder("John").append(" ").append("Silver");
+```
+More details
+
+path | description
+--- | ---
+```"a(val)"``` | Trivial parameter expects that method a can accept String as a parameter 
+```"a('val with space')"``` | If you need to include spaces, "$",",", ".", "(",")", "'",""" or "\\" 
+```"a(\"val with escape \" \' \\ \")"``` | use singe or double quotes
+***
+#### Path Element Type
+```java
+public static class A {
+    Map<String,String> map;
+}
+```
+path | description
+--- | ---
+```"(HashMap map).put(firstName)"``` | JavaPath cannot instantiate field map without a hint  
+
 ***
 ### Back References
 Value of the root object and all values returned by getters can be used as parameters in the next calls
