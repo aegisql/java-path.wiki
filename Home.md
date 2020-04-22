@@ -13,6 +13,7 @@ JavaPath syntax is also under development.
   * [Some terminology](#some-terminology)
   * [Syntax description](#syntax-description)
     * [Basics](#basics)
+      * [Syntax diagram](#syntax-diagram)
       * [Fields](#fields)
       * [Methods](#methods)
       * [Annotations](#annotations)
@@ -146,6 +147,8 @@ is always a setter. Even if it returns any value it can be ignored.
 
 ## Syntax description
 ### Basics
+#### Syntax diagram
+![Java Path Syntax Diagram](https://github.com/aegisql/java-path/blob/master/doc/img/JavaPathSyntax.001.png)
 #### Fields
 ***
 ```java
