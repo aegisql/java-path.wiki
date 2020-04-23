@@ -24,6 +24,7 @@ JavaPath syntax is also under development.
     * [Multiple Values](#multiple-values)
   * [API](#api)
     * [Class Registry](#class-registry)
+    * [JavaPath](#javapath-api)
    * [Usages](#usages)
 
 ### Dependency. 
@@ -331,12 +332,11 @@ You can use multiple parameters, if the method or constructor API require it.
 path | description
 --- | ---
 ```"a(val1,val2,val3).b($,val4)"``` | Multiple parameters for methods a abd b. Note that $ sign is now required, because it is not the last required parameter for b 
-
-```java
-```
+***
 #### Path Element Type
 ```java
 public static class A {
+    //Map is an interface and cannot be automatically instantiated 
     Map<String,String> map;
 }
 ```
@@ -364,10 +364,25 @@ jp.evalPath("a.b.c", obj, "VALUE");
 ### Multiple Values
 In previous examples we applied only one parameter to the last element in the path. You can pass as many parameters as you need.
 In this case they must be explicitly indicated in the path element parameter list. Format of the value reference - 
-$[number]* First value is $0, etc. If you have only one parameter, 0 in $0 can be omitted.
+$[:digit:]* First value is $0, etc. If you have only one parameter, 0 in $0 can be omitted.
 ***
 ## API
 ### Class Registry
+Simplify instantiation of custom types from the path string
+### JavaPath API
+#### Constructors
+```java
+public JavaPath(Class<?> aClass, ClassRegistry registry)
+```
+```java
+public JavaPath(Class<?> aClass)
+```
+#### evalPath
+```java
+public Object evalPath(String path, Object root, Object... values)
+```
+Returns the value returned by the last path element call in the chain.
+#### initPath
 ***
 ### Usages
 JavaPath is used in the [Conveyor project](https://github.com/aegisql/conveyor/wiki). The SimpleConveyor uses JavaPath as message labels to deliver values into a complex builder structure.
