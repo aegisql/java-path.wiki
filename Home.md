@@ -350,21 +350,76 @@ path | description
 ***
 ### Back References
 Value of the root object and all values returned by getters can be used as parameters in the next calls
-in the path chain. Format of the back reference - #[number]* Root object is #0 or just #
+in the path chain. Format of the back reference - #[:digit:]* Root object is #0 or just #
 
 In the example
 ```java
-jp.evalPath("a.b.c", obj, "VALUE");
+jp.evalPath("a(#0).b(#1).c(#2)", obj, "VALUE");
 // obj -> #0 or #
 // a -> #1
 // b -> #2
 // c -> #3
 ```
+In the path element you can refer any preceding path element or the root object, but you cannot
+refer current or following element.
+
+Example
+```java
+public static class A {
+    A parent;
+    A child;
+    String name;
+    public A(A parent) {
+        this.parent = parent;
+    }
+}
+...
+A a = new A(null);
+JavaPath pathUtils = new JavaPath(A.class);
+pathUtils.evalPath("name",a,"PARENT");
+pathUtils.evalPath("child(#0).name",a,"CHILD");
+pathUtils.evalPath("child(#0).child(#1).name",a,"GRAND-CHILD");
+
+assertEquals("PARENT",a.name);
+assertEquals("CHILD",a.child.name);
+assertEquals("GRAND-CHILD",a.child.child.name);
+assertEquals("CHILD",a.child.child.parent.name);
+assertEquals("PARENT",a.child.child.parent.parent.name);
+```
+Once obtained, back reference creates its own java path branch. So, you can use not only the reference itself,
+but also it's fields and methods.
+
+path | description
+--- | ---
+```"a.b(#1)"``` | b will be parametrized with value stored in field 'a' or returned by method a()  
+```"a.b(#1.x.y)"``` | b will be parametrized with value stored in a.x.y  
+```"a.b(#1.x(int 100).y)"``` | those calls can be parametrized, but this version does not have any support for secondary back references.  
+
+  
 ***
 ### Multiple Values
 In previous examples we applied only one parameter to the last element in the path. You can pass as many parameters as you need.
 In this case they must be explicitly indicated in the path element parameter list. Format of the value reference - 
 $[:digit:]* First value is $0, etc. If you have only one parameter, 0 in $0 can be omitted.
+
+Example:
+```java
+enum Relation {FATHER,MOTHER}
+enum Field{FIRST_NAME,LAST_NAME,AGE}
+
+public static class A {
+    Map<Relation,Map<Field,Object>> map;
+}
+...
+A a = new A();
+JavaPath pathUtils = new JavaPath(A.class);
+pathUtils.evalPath("(HashMap map).computeIfAbsent($0,key->new HashMap).put($1,$2)", a, FATHER, FIRST_NAME,"John");
+pathUtils.evalPath("(HashMap map).computeIfAbsent($0,key->new HashMap).put($1,$2)", a, MOTHER, FIRST_NAME,"Ann");
+// $0 -> FATHER,MOTHER
+// $1 -> FIRST_NAME
+// $2 -> "John","Ann"
+```
+
 ***
 ## API
 ### Class Registry
