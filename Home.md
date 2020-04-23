@@ -129,11 +129,11 @@ requiring some not trivial instantiation by themselves, then the chained call be
 we try to avoid.
 
 ### Some terminology
-* **The Path**. Dot delimited string where each element represents field, getter or setter methods 
+* **The Path.** Dot delimited string where each element represents field, getter or setter methods 
 that can be found in the actual Java call chain.
-* **Type**. Fully-qualified Java class name or class name short alias.
+* **Type.** Fully-qualified Java class name or class name short alias.
 e.g. java.lang.Integer can be also referred as Integer, Int or I 
-* **Parameters** Values we pass to the path for evaluation. Simple parameters can be inlined in the body of the path,
+* **Parameters.** Values we pass to the path for evaluation. Simple parameters can be inlined in the body of the path,
  or they can be provided directly to the evalPath or initPath methods of the JavaPath API.
 * **Getters.** We call a _getter_ any method that returns any value other than 'void' or primitive type
 * **Setters.** We call a _setter_ any method, regardless of return type and number of parameters. Thus, any getter can be a setter too.
