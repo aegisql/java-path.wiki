@@ -168,6 +168,7 @@ path | description
 ```"name($)"``` | Reference to a single passed parameter (i.e "John" in the example) not required 
 ```"name()"``` | Empty parentheses not required and can be omitted
 ```"name($0)"``` | $ === $0
+
 First thing, since the "name" is the last (and only) path element in the path, we conclude that it is 
 a setter or a field. JavaPath treats methods and fields the same way. Field just a setter and getter for itself.
 All four paths are equivalent. You can use any style suitable for your situation.
