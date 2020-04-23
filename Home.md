@@ -46,8 +46,8 @@ or deliver a piece of information to certain destination,
 which can be deeply hidden in a very complex data model. Practically speaking, this destination is a field,  
 container or setter method in a nested class hierarchy. Example of such applications - a command pattern, 
 a message driven application, actor system, or a microservice, the idea is, sender of the data is aware about data structure, 
-but he has no direct access to the data and knows nothing about object state on the recipients side. 
-To assign value to the desired field or access certain method in the chain all intermediate fields
+but he has no direct access to the data and knows nothing about the object state on the recipients side. 
+In order to successfully assign a value to the desired field, or access certain method in the chain, all intermediate fields
 must exist and all getters must return right non null values.
 
 Let's consider a simple example:
@@ -119,7 +119,7 @@ in the call hierarchy. If field is missing, JavaPath will make some attempts to 
 using default or parametrized constructors, existing or provided by user factory methods.
 
 ### Limitations
-Let's talk about limitations. JavaPath is a language for inline deep data instantiation. 
+Let's talk about limitations. JavaPath is a language for inline deep data instantiation and chain evaluation. 
 It has no controls, such as "if" or "for" operators in Java. [Almost] everything you can achieve by calling 
 chained methods in Java can be also achieved by writing a JavaPath query. 
 But, if you have to make any decision in the middle of this chain, it must be hidden inside method calls.
@@ -133,6 +133,8 @@ we try to avoid.
 that can be found in the actual Java call chain.
 * **Type**. Fully-qualified Java class name or class name short alias.
 e.g. java.lang.Integer can be also referred as Integer, Int or I 
+* **Parameters** Values we pass to the path for evaluation. Simple parameters can be inlined in the body of the path,
+ or they can be provided directly to the evalPath or initPath methods of the JavaPath API.
 * **Getters.** We call a _getter_ any method that returns any value other than 'void' or primitive type
 * **Setters.** We call a _setter_ any method, regardless of return type and number of parameters. Thus, any getter can be a setter too.
 * **Fields.** Think of a _field_ as about getter and setter method at the same place. 
