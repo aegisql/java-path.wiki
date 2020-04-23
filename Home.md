@@ -393,6 +393,7 @@ path | description
 --- | ---
 ```"a.b(#1)"``` | b will be parametrized with value stored in field 'a' or returned by method a()  
 ```"a.b(#1.x.y)"``` | b will be parametrized with value stored in a.x.y  
+```"a.b('#1.x.y')"``` | b will be parametrized with a string value #1.x.y 😀
 ```"a.b(#1.x(int 100).y)"``` | those calls can be parametrized, but this version does not have any support for secondary back references.  
 
   
