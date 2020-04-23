@@ -7,7 +7,7 @@ JavaPath syntax is also under development.
 * [JavaPath](#javapath)
   * [Dependency.](#dependency)
   * [Formal syntax](#formal-syntax)
-  * [What problems JavaPath solves?](#what-problems-javapath-solves)
+  * [What problems JavaPath solves?](#what-problem-javapath-solves)
   * [What is happening inside?](#what-is-happening-inside)
   * [Limitations](#limitations)
   * [Some terminology](#some-terminology)
@@ -40,27 +40,32 @@ The [README](https://github.com/aegisql/java-path/blob/master/README.md) file co
 ### Formal syntax
 The latest version of the JavaPath syntax - [JavaPath.jjt](https://github.com/aegisql/java-path/blob/master/src/main/javacc/JavaPath.jjt)
 
-### What problems JavaPath solves?
-In message driven applications you often need to evaluate some randomly parametrized chain of method calls, 
+### What problem JavaPath solves?
+In weakly coupled applications you often need to evaluate some randomly parametrized chain of method calls 
 or deliver a piece of information to certain destination, 
 which can be deeply hidden in a very complex data model. Practically speaking, this destination is a field,  
-container or setter method in a nested class hierarchy. Sender of the data is aware about this structure, 
-but it can know nothing about it's state on the recipients side. To assign value to the desired field 
-all intermediate fields must exist and all getters must return right non null values. 
+container or setter method in a nested class hierarchy. Example of such applications - a command pattern, 
+a message driven application, actor system, or a microservice, the idea is, sender of the data is aware about data structure, 
+but he has no direct access to the data and knows nothing about object state on the recipients side. 
+To assign value to the desired field or access certain method in the chain all intermediate fields
+must exist and all getters must return right non null values.
 
-Let's consider an example:
+Let's consider a simple example:
 
-We have the following class hierarchy. Class "B" has a field of class "A", which has a String field "name"
+We have the following POJO class hierarchy. Class "B" has a field of class "A", which has a String field "name"
 ```java
 class A {
-    String name;
+    private String name;
     public void setName(String name) {
         this.name = name;
+    }
+    public String getName() {
+        return this.name;
     }
 }
 
 class B {
-    A a;
+    private A a;
     public void setA(A a) {
         this.a = a;
     }
@@ -71,7 +76,7 @@ class B {
 ```
 If you need to set a name in the "a" field you have to write something like this:
 ```java
-B b = new B();
+private B b = new B();
 
 ....
 public void setNameService(String name) {
@@ -81,7 +86,7 @@ public void setNameService(String name) {
     b.getA().setName("John");
 }
 ```
-A bit of work for every data branch you have to support. And the longer the branch,
+A bit of work for every data branch you have to support, and the longer the branch,
 the more job has to be done to keep code safe and sound.
 
 What if we can automate the process? With Java Path you can script the initialization in a declarative style.
@@ -104,29 +109,28 @@ traditional method or field call chaining in java.
 b.getA().setName(name);
 //identical JavaPath
 "getA().setName($)"
-//More:
-//in JavaPath you can omit empty parentheses
+//or even shorter
 "getA.setName"
 //and, in many cases, you do not need any methods to reach the fields
 "a.name"
 ```
-Parser splits the query into tokens separated by 'dots' and then consider every token as either a field or a method name in the call hierarchy.
-If field is missing, JavaPath will make some attempts to instantiate it, using default or parametrized constructors,
-existing or provided by user factory methods.
+Parser splits the query into tokens separated by 'dots' and then consider every token as either a field, or a method name
+in the call hierarchy. If field is missing, JavaPath will make some attempts to instantiate it, 
+using default or parametrized constructors, existing or provided by user factory methods.
 
 ### Limitations
 Let's talk about limitations. JavaPath is a language for inline deep data instantiation. 
 It has no controls, such as "if" or "for" operators in Java. [Almost] everything you can achieve by calling 
 chained methods in Java can be also achieved by writing a JavaPath query. 
 But, if you have to make any decision in the middle of this chain, it must be hidden inside method calls.
-Other limitation is the same why we not using call chaining in Java every time. 
+Other limitation is the same why we not use call chaining in Java every time. 
 If method calls must be parametrized, and those parameters are not trivial values, 
 requiring some not trivial instantiation by themselves, then the chained call becomes a heavy and fragile construction 
-we trying to avoid.
+we try to avoid.
 
 ### Some terminology
 * **The Path**. Dot delimited string where each element represents field, getter or setter methods 
-that can be found in the actual Java call chain
+that can be found in the actual Java call chain.
 * **Type**. Fully-qualified Java class name or class name short alias.
 e.g. java.lang.Integer can be also referred as Integer, Int or I 
 * **Getters.** We call a _getter_ any method that returns any value other than 'void' or primitive type
@@ -142,8 +146,8 @@ All elements
 
 a<sub>0</sub>.a<sub>1</sub>...a<sub>n-1</sub>
 
-must be getters, i.e. return some values of non-primitive types. The last element a<sub>n</sub>
-is always a setter. Even if it returns any value it can be ignored.
+must be getters, i.e. return some values of non-primitive types, or fields. The last element a<sub>n</sub>
+is always a setter or a field. Even if it returns any value it can be ignored.
 
 ## Syntax description
 ### Basics
@@ -159,6 +163,18 @@ class A {
 path | description
 --- | ---
 ```"name"``` | Most trivial use case. Access field of the root element by it's name.
+```"name($)"``` | Reference to a single passed parameter (i.e "John" in the example) not required 
+```"name()"``` | Empty parentheses not required and can be omitted
+```"name($0)"``` | $ === $0
+First thing, since the "name" is the last (and only) path element in the path, we conclude that it is 
+a setter or a field. JavaPath treats methods and fields the same way. Field just a setter and getter for itself.
+All four paths are equivalent. You can use any style suitable for your situation.
+Simple "name" better highlights the idea that you access the field, for parameter-less
+methods, such as POJO getters you might find useful using empty parentheses.
+
+If you pass just one parameter for the evalPath, and setter requires a single parameter, or, passed
+parameter is the last in the setters' parameter list, then you do not need to mention it as well.
+If you prefer, however, you can refer the parameter as $ or $0.
 
 Usage example:
 ```java
@@ -166,7 +182,7 @@ A a = new A();
 JavaPath jp = new JavaPath(A.class);
 jp.evalPath("name", a, "John");
 
-//same as
+//same as direct Java call 
 a.name = "John";
 ```
 ***
@@ -204,7 +220,7 @@ class A {
 path | description
 --- | ---
 ```"setName"``` | Use setter name without parentheses and parameters 
-```"setName($)"``` | Use setter name with parentheses and value placeholder
+```"setName($)"``` | Use setter name with parentheses and value placeholder $ or $0
 
 Usage example:
 ```java
@@ -275,6 +291,8 @@ jp.evalPath("add", a, null);
 
 //same as
 a.add((String)null);
+//and this is a compilation error
+a.add(null);
 ```
 ***
 ### Parameters
@@ -305,6 +323,14 @@ path | description
 ```"a('val with space')"``` | If you need to include spaces, "$",",", ".", "(",")", "'",""" or "\\" 
 ```"a(\"val with escape \" \' \\ \")"``` | use singe or double quotes
 ***
+You can use multiple parameters, if the method or constructor API require it.
+
+path | description
+--- | ---
+```"a(val1,val2,val3).b($,val4)"``` | Multiple parameters for methods a abd b. Note that $ sign is now required, because it is not the last required parameter for b 
+
+```java
+```
 #### Path Element Type
 ```java
 public static class A {
@@ -316,6 +342,7 @@ path | description
 ```"(HashMap map).put(firstName)"``` | JavaPath cannot instantiate field map without a hint  
 ```"(java.util.HashMap map).put(firstName)"``` | fully qualified name can be used, but it is usually too long  
 ```"(map map).put(firstName)"``` | and can be substituted with a shorter alias. JavaPath sets some short names for popular types
+```"(map map).put(firstName,$)"``` | Although $ is not required, it helps to understand better what kind of method the 'put' is
 
 ***
 ### Back References
