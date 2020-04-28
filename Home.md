@@ -17,9 +17,10 @@ JavaPath syntax is also under development.
       * [Fields](#fields)
       * [Methods](#methods)
       * [Annotations](#annotations)
+      * [Types](#types)
     * [Parameters](#parameters)
       * [Call Parameters](#call-parameters)
-      * [Path Element Type](#path-element-type)
+      * [Parameter Type](#parameter-type)
     * [Back References](#back-references)
     * [Multiple Values](#multiple-values)
   * [API](#api)
@@ -299,6 +300,60 @@ a.add((String)null);
 a.add(null);
 ```
 ***
+#### Types
+Path elements have types. Either types of fields, or corresponding return types of methods.
+Instantiation of the path element can become a problem if those types are interfaces or abstract classes.
+In this case you have to precede path element with exact expected type that can be instantiated in case the value 
+of the path element is missing at the evaluation time. Pair type+path element must be surrounded by parentheses.
+  
+```java
+public static class A {
+    //Map is an interface and cannot be automatically instantiated 
+    Map<String,String> map;
+}
+```
+path | description
+--- | ---
+```"(HashMap map).put(firstName)"``` | JavaPath cannot instantiate field map without a hint  
+```"(java.util.HashMap map).put(firstName)"``` | fully qualified name can be used, but it is usually too long  
+```"(map map).put(firstName)"``` | and can be substituted with a shorter alias. JavaPath sets some short names for popular types
+```"(map map).put(firstName,$)"``` | Although $ is not required, it helps to understand better what kind of method the 'put' is
+***
+
+In example above type java.util.HashMap and its short aliases already included into the library, but, you can 
+register your own classes and short names for them.
+```java
+interface A {
+    String getName();
+}
+public static class AImpl implements A {
+    String name;
+    public String getName() {
+        return name;
+    }
+}
+public static class B {
+    A a;
+}
+...
+B b = new B();
+ClassRegistry classRegistry = new ClassRegistry();
+classRegistry.registerClass(AImpl.class,"AImpl");
+JavaPath pathUtils = new JavaPath(B.class,classRegistry);
+pathUtils.evalPath("(AImpl a).name", b, "John"); // A a will be properly instantiated
+```
+
+Available aliases
+
+Class name | Short alias
+--- | ---
+java.util.ArrayList | ArrayList, list 
+java.util.LinkedList | LinkedList, linkedlist 
+java.util.HashMap | HashMap, map 
+java.util.TreeMap | TreeMap, treemap 
+java.util.HashSet | HashSet, set 
+java.util.TreeSet | TreeSet, treeset 
+
 ### Parameters
 #### Call Parameters
 Calls of path elements - Getters, Setters and even Fields can be parametrized.
@@ -333,19 +388,8 @@ path | description
 --- | ---
 ```"a(val1,val2,val3).b($,val4)"``` | Multiple parameters for methods a abd b. Note that $ sign is now required, because it is not the last required parameter for b 
 ***
-#### Path Element Type
-```java
-public static class A {
-    //Map is an interface and cannot be automatically instantiated 
-    Map<String,String> map;
-}
-```
-path | description
---- | ---
-```"(HashMap map).put(firstName)"``` | JavaPath cannot instantiate field map without a hint  
-```"(java.util.HashMap map).put(firstName)"``` | fully qualified name can be used, but it is usually too long  
-```"(map map).put(firstName)"``` | and can be substituted with a shorter alias. JavaPath sets some short names for popular types
-```"(map map).put(firstName,$)"``` | Although $ is not required, it helps to understand better what kind of method the 'put' is
+#### Parameter Type
+
 
 ***
 ### Back References
