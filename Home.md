@@ -409,6 +409,8 @@ string representation. Attempts will be made in the following order:
 
 Example:
 
+There is no need to specify StringConverter for the PhoneType, because all enums in Java inherit static factory valueOf(String value)
+If you develop your own class you can also implement the valueOf method. It will help to keep code simple. 
 ```java
 enum PhoneType{HOME,CELL,WORK}
 public static class A {
@@ -443,6 +445,18 @@ pathUtils.evalPath("reversedPhones.put($,PhoneType WORK)", a, "1-105-333-1100");
 pathUtils.evalPath("reversedPhones.put($,PhoneType WORK)", a, "1-105-333-1104");
 ```
  
+If necessary, you can provide your own StringConverter.
+```java
+class A{
+public static A getInstance(String value) {
+    A instance = new A();
+    // Do some fancy stuff
+    return instance;
+}
+}
+ClassRegistry classRegistry = new ClassRegistry();
+classRegistry.registerStringConverter(A.class,A::getInstance); 
+```
 ***
 ### Back References
 Value of the root object and all values returned by getters can be used as parameters in the next calls
