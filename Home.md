@@ -365,6 +365,7 @@ public static class A {
 path | description
 --- | ---
 ```"stringBuilder(John).append(' ').append"``` | Field can be initialized with parametrized constructor or static factory method
+
 Usage example:
 ```java
 A a = new A();
@@ -374,6 +375,7 @@ pathUtils.evalPath("stringBuilder(John).append(' ').append", a, "Silver");
 //same as
 a.stringBuilder = new StringBuilder("John").append(" ").append("Silver");
 ```
+
 More details
 
 path | description
@@ -389,8 +391,58 @@ path | description
 ```"a(val1,val2,val3).b($,val4)"``` | Multiple parameters for methods a abd b. Note that $ sign is now required, because it is not the last required parameter for b 
 ***
 #### Parameter Type
+Parameters have types. Default type for the parameter is String. How JavaPath deals with not string parameters?
+You need to specify the parameter type or alias.
+```java
+"pathElement(ParamType paramValue)"
+//possible Java equavalent
+ParamType paramInstance = new ParamType(paramValue);
+root.pathElement(paramInstance);
+```
 
+JavaPath will find that parameter type is different from String and will try to instantiate the parameter from available 
+string representation. Attempts will be made in the following order:
 
+* Provided by user String Converter for the type
+* Constructor with a single String parameter
+* Static factory method 'valueOf(String val)' - present in many standard Java classes, such s Integer, Enumerated types, etc.
+
+Example:
+
+```java
+enum PhoneType{HOME,CELL,WORK}
+public static class A {
+    String firstName;
+    String lastName;
+    Map<PhoneType, Set<String>> phones;
+    Map<String, PhoneType> reversedPhones;
+}
+//...
+A a = new A();
+ClassRegistry  classRegistry = new ClassRegistry();
+classRegistry.registerClass(PhoneType.class,PhoneType.class.getSimpleName());
+JavaPath pathUtils = new JavaPath(A.class,classRegistry);
+//init objects
+//pass value explicitly
+pathUtils.evalPath("(map phones).put(PhoneType WORK)", a, new HashSet<>());
+//or let the Map method do the job
+pathUtils.evalPath("phones.computeIfAbsent(PhoneType HOME,key->new HashSet).@", a);
+pathUtils.evalPath("phones.computeIfAbsent(PhoneType CELL,key->new HashSet).@", a);
+pathUtils.evalPath("(map reversedPhones).@", a);
+pathUtils.evalPath("firstName", a, "John");
+pathUtils.evalPath("lastName", a, "Smith");
+pathUtils.evalPath("phones.get(PhoneType CELL).add", a, "1-101-111-2233");
+pathUtils.evalPath("phones.get(PhoneType HOME).add", a, "1-101-111-7865");
+pathUtils.evalPath("phones.get(PhoneType WORK).add", a, "1-105-333-1100");
+// Dollar sign is not required if it is the last or the only parameter of the method
+pathUtils.evalPath("phones.get(PhoneType WORK).add($)", a, "1-105-333-1104");
+// Dollar sign is required because it is not the last of two required parameters
+pathUtils.evalPath("reversedPhones.put($,PhoneType CELL)", a, "1-101-111-2233");
+pathUtils.evalPath("reversedPhones.put($,PhoneType HOME)", a, "1-101-111-7865");
+pathUtils.evalPath("reversedPhones.put($,PhoneType WORK)", a, "1-105-333-1100");
+pathUtils.evalPath("reversedPhones.put($,PhoneType WORK)", a, "1-105-333-1104");
+```
+ 
 ***
 ### Back References
 Value of the root object and all values returned by getters can be used as parameters in the next calls
