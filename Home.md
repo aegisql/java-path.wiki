@@ -465,6 +465,30 @@ ClassRegistry classRegistry = new ClassRegistry();
 classRegistry.registerStringConverter(A.class,A::getInstance); 
 ```
 ***
+#### Predefined type aliases
+ClassRegistry comes pre-loaded with aliases for popular types
+
+Class | aliases
+--- | ---
+java.lang.String | String, string, str, s
+java.lang.Integer | Integer, Int, I
+int | i
+java.lang.Long | Long, L
+long | l
+java.lang.Byte | Byte, B
+byte | b
+java.lang.Boolean | Boolean, Bool
+bool | bool
+java.lang.Character | Character, Char, Ch, C
+char | c, ch, char
+java.lang.Short | Short
+short | short
+java.lang.Double | Double, D
+double | d
+java.lang.Float | Float, F
+float | f
+
+***
 ### Back References
 Value of the root object and all values returned by getters can be used as parameters in the next calls
 in the path chain. Format of the back reference - #[:digit:]* Root object is #0 or just #
