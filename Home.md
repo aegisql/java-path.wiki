@@ -468,25 +468,42 @@ classRegistry.registerStringConverter(A.class,A::getInstance);
 #### Predefined type aliases
 ClassRegistry comes pre-loaded with aliases for popular types
 
-Class | aliases
+Class name | aliases
 --- | ---
 java.lang.String | String, string, str, s
 java.lang.Integer | Integer, Int, I
-int | i
 java.lang.Long | Long, L
-long | l
 java.lang.Byte | Byte, B
-byte | b
 java.lang.Boolean | Boolean, Bool
-bool | bool
 java.lang.Character | Character, Char, Ch, C
-char | c, ch, char
 java.lang.Short | Short
-short | short
 java.lang.Double | Double, D
-double | d
 java.lang.Float | Float, F
-float | f
+
+primitive types
+
+type | aliases
+--- | ---
+int | int, i
+long | long, l
+byte | byte, b
+bool | bool
+char | char, c, ch
+short | short
+double | double, d
+float | float, f
+
+Other types
+
+Class name | Short alias
+--- | ---
+java.util.ArrayList | ArrayList, list 
+java.util.LinkedList | LinkedList, linkedlist 
+java.util.HashMap | HashMap, map 
+java.util.TreeMap | TreeMap, treemap 
+java.util.HashSet | HashSet, set 
+java.util.TreeSet | TreeSet, treeset 
+java.util.Function | new, key->new 
 
 ***
 ### Back References
