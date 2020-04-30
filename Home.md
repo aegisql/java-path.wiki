@@ -388,7 +388,7 @@ You can use multiple parameters, if the method or constructor API require it.
 
 path | description
 --- | ---
-```"a(val1,val2,val3).b($,val4)"``` | Multiple parameters for methods a abd b. Note that $ sign is now required, because it is not the last required parameter for b 
+```"a(val1,val2,val3).b($,val4)"``` | Multiple parameters for methods a and b. Note that $ sign is now required, because it is not the last required parameter for b 
 ***
 #### Parameter Type
 Parameters have types. Default type for the parameter is String. How JavaPath deals with not string parameters?
@@ -396,8 +396,15 @@ You need to specify the parameter type or alias.
 ```java
 "pathElement(ParamType paramValue)"
 //possible Java equavalent
+// Constructor with a String parameter
 ParamType paramInstance = new ParamType(paramValue);
+//Factory method
+ParamType paramInstance = ParamType.valueOf(paramValue);
+
+//if pathElement is a method:
 root.pathElement(paramInstance);
+//if pathElement is a field:
+root.pathElement = paramInstance;
 ```
 
 JavaPath will find that parameter type is different from String and will try to instantiate the parameter from available 
