@@ -98,7 +98,7 @@ JavaPath javaPath = new JavaPath(B.class); //JavaPath needs a root class to buil
 
 ....
 public void setNameService(String name) {
-    javaPath.evalPath("getA.setName", root, "John");
+    javaPath.evalPath("getA.setName", root, name);
 }
 ```
 
