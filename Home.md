@@ -23,6 +23,7 @@ JavaPath syntax is also under development.
       * [Parameter Type](#parameter-type)
     * [Back References](#back-references)
     * [Multiple Values](#multiple-values)
+    * [Choice Operator](#choice-operator)
   * [API](#api)
     * [Class Registry](#class-registry)
     * [JavaPath](#javapath-api)
@@ -580,6 +581,17 @@ pathUtils.evalPath("(HashMap map).computeIfAbsent($0,key->new HashMap).put($1,$2
 ```
 
 ***
+### Choice operator
+What if getter returned you null? Classic POJO implementations do not guarantee that getters always return 
+values. You need to call setter first, or do some other kind of initialization.
+
+Operator **?** allows specifying path element that will be executed once if corresponding getter returned null.
+After that second, and last, attempt will be made to call the getter.
+```java
+"getValue?init.doSomething"
+```
+***
+
 ## API
 ### Class Registry
 Simplify instantiation of custom types from the path string
