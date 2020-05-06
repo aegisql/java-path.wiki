@@ -223,7 +223,7 @@ pathUtils.evalPath("(HashMap map(int 100,float '0.8')).put(firstName,$)", a, "Jo
 
 JavaPath | Комментарий
 --- | ---
-```"getA&#124;&#124;setA($1).name($0)"``` | Если getA вернет null будет вызван метод setA, затем снова getA
+```"getA∣∣setA($1).name($0)"``` | Если getA вернет null будет вызван метод setA, затем снова getA
 
 
 ## Оператор видимости фабрики ::
