@@ -585,10 +585,10 @@ pathUtils.evalPath("(HashMap map).computeIfAbsent($0,key->new HashMap).put($1,$2
 What if getter returned you null? Classic POJO implementations do not guarantee that getters always return 
 values. You need to call setter first, or do some other kind of initialization.
 
-Operator **?** allows specifying path element that will be executed once if corresponding getter returned null.
+Operator **||** (read as 'OR') allows specifying path element that will be executed once if corresponding getter returned null.
 After that second, and last, attempt will be made to call the getter.
 ```java
-"getValue?init.doSomething"
+"getValue||init.doSomething"
 ```
 ***
 
