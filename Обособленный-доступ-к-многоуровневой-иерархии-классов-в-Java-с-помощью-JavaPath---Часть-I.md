@@ -184,6 +184,35 @@ JavaPath | Комментарий
 ```"a(#0.name)"``` | ссылка на поле name в корневом объекте
 ```"a.b(#1)"``` | ссылка на 'a'
 
+Пример инициализации цепочки, имеющей зависимость родитель-потомок.
+```java
+public class A {
+    A parent;
+    A child;
+    String name;
+    public A(A parent) {
+        this.parent = parent;
+    }
+}
+```
+```java
+A a = new A(null);
+JavaPath pathUtils = new JavaPath(A.class);
+pathUtils.evalPath("name",a,"PARENT");
+pathUtils.evalPath("child(#0).name",a,"CHILD");
+pathUtils.evalPath("child(#0).child(#1).name",a,"GRAND-CHILD");
+assertNull(a.parent);
+assertNotNull(a.child);
+assertNotNull(a.child.parent);
+assertNotNull(a.child.child);
+assertNotNull(a.child.child.parent);
+assertEquals("PARENT",a.name);
+assertEquals("CHILD",a.child.name);
+assertEquals("GRAND-CHILD",a.child.child.name);
+assertEquals("CHILD",a.child.child.parent.name);
+assertEquals("PARENT",a.child.child.parent.parent.name);
+```
+
 Если нужно передать сроку совпадающую с прямой или обратной ссылкой  - заключите ее в кавычки.
 ```java
 "a.set('$0')" // строка $0
@@ -213,24 +242,24 @@ JavaPath | Комментарий
 ``` 
 Пример: поле map не может быть создано без указания конкретной имплементации. 
 ```java
-public static class A {
+public class A {
     Map<String,String> map;
 }
 ```
 ```java
 A a = new A();
-JavaPath pathUtils = new JavaPath(A.class);
+JavaPath javaPath = new JavaPath(A.class);
 //Первый вызов должен знать конкретную имплементация поля map
-pathUtils.evalPath("(HashMap map).put(firstName,$)", a, "John");
+javaPath.evalPath("(HashMap map).put(firstName,$)", a, "John");
 //Второму вызову тип не требуется, так как поле уже существует.
-pathUtils.evalPath("map.put(lastName,$)", a, "Silver");
+javaPath.evalPath("map.put(lastName,$)", a, "Silver");
 ```
 
 Вызов конструктора может быть параметризован.
 ```java
 //Вариант инициализации HashMap с начальной емкостью и фактором загрузки.
 //Обратите внимание на кавычки в которые помещено значение 0.8 
-pathUtils.evalPath("(HashMap map(int 100,float '0.8')).put(firstName,$)", a, "John");
+javaPath.evalPath("(HashMap map(int 100,float '0.8')).put(firstName,$)", a, "John");
 ```
 
 ## Оператор альтернативной инициализации **||**
@@ -264,7 +293,7 @@ ClassRegistry позволяет вносить изменения глобал�
 ```java
 ClassRegistry  classRegistry = new ClassRegistry();
 classRegistry.registerClass(PhoneType.class,PhoneType.class.getSimpleName(),"Phone");
-JavaPath pathUtils = new JavaPath(A.class,classRegistry);
+JavaPath javaPath = new JavaPath(A.class,classRegistry);
 ```
 После регистрации PhoneType доступен не только по полному, но и по короткому имени, а также по имени Phone.
 
@@ -289,7 +318,33 @@ public class B {
     A a;
 }
 
-JavaPath pathUtils = new JavaPath(B.class); //имеет конвертер A::stringToA
+JavaPath javaPath = new JavaPath(B.class); //имеет конвертер A::stringToA
 ```
 
+## Аннотации @PathElement и @NoPathElement
+@PathElement устанавливает альтернативные имена для поля или метода.
+```java
+public class A {
+    String name;
+    @PathElement({"name","first_name","firstName"})
+    public void setName(String name) {
+        this.name = name;
+    }
+}
+```
+@NoPathElement исключает метод или поле из области видимости JavaPath.
+```java
+public class A {
+    StringBuilder stringBuilder = new StringBuilder();
+
+    public void add(String str) {
+        stringBuilder.append(str == null ? "N/A" : str);
+    }
+
+    @NoPathElement
+    public void add(Object val) {
+        stringBuilder.append(val);
+    }
+}
+```
 **TBC**
