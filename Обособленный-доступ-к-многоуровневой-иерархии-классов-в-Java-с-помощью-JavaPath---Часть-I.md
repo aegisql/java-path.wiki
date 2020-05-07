@@ -197,10 +197,10 @@ public class A {
 ```
 ```java
 A a = new A(null);
-JavaPath pathUtils = new JavaPath(A.class);
-pathUtils.evalPath("name",a,"PARENT");
-pathUtils.evalPath("child(#0).name",a,"CHILD");
-pathUtils.evalPath("child(#0).child(#1).name",a,"GRAND-CHILD");
+JavaPath javaPath = new JavaPath(A.class);
+javaPath.evalPath("name",a,"PARENT");
+javaPath.evalPath("child(#0).name",a,"CHILD");
+javaPath.evalPath("child(#0).child(#1).name",a,"GRAND-CHILD");
 assertNull(a.parent);
 assertNotNull(a.child);
 assertNotNull(a.child.parent);
@@ -262,6 +262,82 @@ javaPath.evalPath("map.put(lastName,$)", a, "Silver");
 javaPath.evalPath("(HashMap map(int 100,float '0.8')).put(firstName,$)", a, "John");
 ```
 
+Пример использования пользовательских типов
+```java
+enum PhoneType{HOME,CELL,WORK}
+public static class A {
+    String firstName;
+    String lastName;
+    Map<PhoneType, Set<String>> phones;
+    Map<String, PhoneType> reversedPhones;
+}
+```
+```java
+A a = new A();
+ClassRegistry  classRegistry = new ClassRegistry();
+classRegistry.registerClass(PhoneType.class,PhoneType.class.getSimpleName());
+JavaPath javaPath = new JavaPath(A.class,classRegistry);
+
+javaPath.evalPath("(map phones).put(PhoneType WORK)", a, new HashSet<>());
+javaPath.evalPath("phones.computeIfAbsent(PhoneType HOME,key->new HashSet).@", a);
+javaPath.evalPath("phones.computeIfAbsent(PhoneType CELL,key->new HashSet).@", a);
+javaPath.evalPath("(map reversedPhones).@", a);
+
+javaPath.evalPath("firstName", a, "John");
+javaPath.evalPath("lastName", a, "Smith");
+
+javaPath.evalPath("phones.get(PhoneType CELL).add", a, "1-101-111-2233");
+javaPath.evalPath("phones.get(PhoneType HOME).add", a, "1-101-111-7865");
+javaPath.evalPath("phones.get(PhoneType WORK).add", a, "1-105-333-1100");
+javaPath.evalPath("phones.get(PhoneType WORK).add($)", a, "1-105-333-1104");
+
+javaPath.evalPath("reversedPhones.put($,PhoneType CELL)", a, "1-101-111-2233");
+javaPath.evalPath("reversedPhones.put($,PhoneType HOME)", a, "1-101-111-7865");
+javaPath.evalPath("reversedPhones.put($,PhoneType WORK)", a, "1-105-333-1100");
+javaPath.evalPath("reversedPhones.put($,PhoneType WORK)", a, "1-105-333-1104");
+
+```
+## Префикс @
+Не типизированный элемент пути начинающийся с символа @ пропускается и вместо него выполняется следующий элемент.
+Если это последний элемент пути, то он не выполняется, вместо этого возвращается результат от предыдущего геттера.
+
+Если элемент пути имеет тип и начинается с префикса @, то он будет исполнен (после отбрасывания @), но следующий
+после него элемент пути будет выполнен относительно последнего элемента без префикса. А если такого нет - относительно
+корневого объекта. Смысл этого действия состоит в том, что результат выполнения становится доступен всем элементам 
+пути в виде обратной ссылки с соответствующим положению в строке индексом.  
+```java
+public static class A {
+    A mother;
+    A father;
+    String name;
+
+    public A() {}
+
+    public A(String name) {
+        this.name = name;
+    }
+
+    public A mother(A mother) {
+        this.mother = mother;
+        return this;
+    }
+
+    public A father(A father) {
+        this.father = father;
+        return this;
+    }
+}
+```
+```java
+A a = new A();
+ClassRegistry classRegistry = new ClassRegistry();
+classRegistry.registerClass(A.class,A.class.getSimpleName());
+JavaPath javaPath = new JavaPath(A.class,classRegistry);
+javaPath.evalPath("@ignored.(A @new(Ann)).(A @new(John)).mother(#1).father(#2).name",a,"Nick");
+assertEquals("Nick",a.name);
+assertEquals("Ann",a.mother.name);
+assertEquals("John",a.father.name);
+```
 ## Оператор альтернативной инициализации **||**
 Если геттер в цепочке может вернуть null, то JavaPath предлагает возможность сделать попытку вызвать соответствующий сеттер
 или иной метод инициализации объекта. После этого геттер будет вызван еще один раз.
@@ -337,6 +413,9 @@ public class A {
 public class A {
     StringBuilder stringBuilder = new StringBuilder();
 
+    @NoPathElement
+    String protectedField = "IMMUTABLE BY JAVA PATH!";
+
     public void add(String str) {
         stringBuilder.append(str == null ? "N/A" : str);
     }
@@ -347,4 +426,6 @@ public class A {
     }
 }
 ```
+Аннотации взаимоисключающие и не могут применяться одновременно.
+***
 **TBC**
