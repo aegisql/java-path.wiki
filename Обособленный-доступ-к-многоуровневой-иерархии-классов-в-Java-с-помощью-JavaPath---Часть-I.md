@@ -299,46 +299,9 @@ javaPath.evalPath("reversedPhones.put($,PhoneType WORK)", a, "1-105-333-1104");
 ```
 ## Префикс @
 Не типизированный элемент пути начинающийся с символа @ пропускается и вместо него выполняется следующий элемент.
-Если это последний элемент пути, то он не выполняется, вместо этого возвращается результат от предыдущего геттера.
+Если это последний элемент пути, то вместо этого возвращается результат от предыдущего геттера.
 Может использоваться в качестве своеобразного комментария.
 
-Если элемент пути имеет тип и начинается с префикса @, то он будет исполнен (после отбрасывания @), но следующий
-после него элемент пути будет выполнен относительно последнего элемента без префикса. А если такого нет - относительно
-корневого объекта. Смысл этого действия состоит в том, что результат выполнения становится доступен всем элементам 
-пути в виде обратной ссылки с соответствующим положению в пути индексом.  
-```java
-public static class A {
-    A mother;
-    A father;
-    String name;
-
-    public A() {}
-
-    public A(String name) {
-        this.name = name;
-    }
-
-    public A mother(A mother) {
-        this.mother = mother;
-        return this;
-    }
-
-    public A father(A father) {
-        this.father = father;
-        return this;
-    }
-}
-```
-```java
-A a = new A();
-ClassRegistry classRegistry = new ClassRegistry();
-classRegistry.registerClass(A.class,A.class.getSimpleName());
-JavaPath javaPath = new JavaPath(A.class,classRegistry);
-javaPath.evalPath("@ignored.(A @new(Ann)).(A @new(John)).mother(#1).father(#2).name",a,"Nick");
-assertEquals("Nick",a.name);
-assertEquals("Ann",a.mother.name);
-assertEquals("John",a.father.name);
-```
 ## Оператор альтернативной инициализации **||**
 Если геттер в цепочке может вернуть null, то JavaPath предлагает возможность сделать попытку вызвать соответствующий сеттер
 или иной метод инициализации объекта. После этого геттер будет вызван еще один раз.
