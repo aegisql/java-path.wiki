@@ -414,4 +414,5 @@ A a = new A();
 JavaPath javaPath = new JavaPath(A.class);
 javaPath.evalPath("firstName; lastName; age", a, "John","Smith",55);
 ```
+В случае множественных путей возвращается значение последнего из них. Остальные значения будут утеряны.
 **TBC**
