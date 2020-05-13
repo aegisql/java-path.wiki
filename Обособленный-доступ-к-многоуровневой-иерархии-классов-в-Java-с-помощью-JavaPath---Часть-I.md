@@ -149,11 +149,11 @@ JavaPath не требует указывать скобки и имя пара�
 
 В цепочке вызова 
 
-a<sub>0</sub>.a<sub>1</sub>...a<sub>n</sub>
+a<sub>0</sub>.a<sub>1</sub>. ... .a<sub>n</sub>
 
 все элементы
 
-a<sub>0</sub>.a<sub>1</sub>...a<sub>n-1</sub>
+a<sub>0</sub>.a<sub>1</sub>. ... .a<sub>n-1</sub>
 
 должны быть полями или геттерами, то есть, иметь/возвращать значения не примитивных типов и не null. Последний элемент 
 a<sub>n</sub> это всегда сеттер или поле. Само значение возвращаемое сеттером, если оно есть, или поле, будет возвращено 
@@ -185,7 +185,7 @@ a<sub>n</sub> это всегда сеттер или поле. Само зна�
 Нумерация начинается с ноля. $ без числа означает ссылку на параметр с тем же индексом, что и индекс текущего пути.
 См. [Выполнение нескольких путей](#Выполнение-нескольких-путей)
 
-Можно также ссылаться на поля и методы ссылочных значений
+Можно также ссылаться на поля и методы внутри ссылочных значений.
 
 JavaPath | Комментарий
 --- | ---
@@ -199,7 +199,7 @@ JavaPath | Комментарий
 Ссылка выглядит так: #[:digit:]* 
 Нумерация начинается с корневого объекта и он имеет значение # или #0     
 
-Можно также ссылаться на поля и методы обратных ссылок
+Можно также ссылаться на поля и методы внутри обратных ссылок.
 
 JavaPath | Комментарий
 --- | ---
@@ -224,11 +224,6 @@ JavaPath javaPath = new JavaPath(A.class);
 javaPath.evalPath("name",a,"PARENT");
 javaPath.evalPath("child(#0).name",a,"CHILD");
 javaPath.evalPath("child(#0).child(#1).name",a,"GRAND-CHILD");
-assertNull(a.parent);
-assertNotNull(a.child);
-assertNotNull(a.child.parent);
-assertNotNull(a.child.child);
-assertNotNull(a.child.child.parent);
 assertEquals("PARENT",a.name);
 assertEquals("CHILD",a.child.name);
 assertEquals("GRAND-CHILD",a.child.child.name);
@@ -242,6 +237,9 @@ assertEquals("PARENT",a.child.child.parent.parent.name);
 ```
 
 ## InLine параметры:   
+Строки, а также объекты которые естественным образом можно воссоздать из их строкового представления
+можно передавать непосредственно в строке JavaPath. Если тип не указан, то подразумевается, что метод или поле
+ожидают строковый параметр. Во всех остальных случаях перед самим значением нужно указать тип.
 
 JavaPath | Комментарий
 --- | ---
@@ -252,7 +250,15 @@ JavaPath | Комментарий
 ```"a().b().c"``` | При отсутствии параметров скобки не обязательны, но могут быть полезны для визуального отделения методов от полей 
 ```"a(ПРИМЕР).b.c"``` | Инлайн подстановка строкового параметра. Указание типа не требуется для строк
 ```"a.b(int 1024).c"``` | Инлайн подстановка примитивного целого типа
+```"a.b(Int 1024).c"``` | Инлайн подстановка типа Integer
 ```"a.b(int 1024,'БУФФЕР ОБМЕНА').c"``` | Инлайн подстановка двух параметров, один из которых содержит пробел
+```a.setX(PhoneType CELL)``` | Ожидается значение пользовательского типа PhoneType, Который может быть представлен строкой "CELL"
+
+Для классов имеющих конструктор, принимающий единственную строку, либо имеющих статическую фабрику valueOf 
+(в частности, все **enum** классы и все примитивные типы) конвертация произойдет без каких либо дополнительных усилий.
+
+Для пользовательских классов, если вариант с конструктором или статическим методом valueOf по каким-либо причинам не подходит,
+можно создать собственный StringConverter, который обеспечит необходимые преобразования. 
 
 ## Инициализация полей.
 Если поле имеет значение null и класс имеет дефолтный конструктор, то никаких действий не требуется.
@@ -373,7 +379,7 @@ static {
     ClassRegistry.registerGlobalStringConverter(A.class,A::stringToA); 
 }
 public static A stringToA(String str) {
-       A a = new A(str);
+       A a = new A("{"+str+"}"); //Делаем что-то необычное
        return a;
     }
 }
@@ -402,7 +408,7 @@ public class A {
     StringBuilder stringBuilder = new StringBuilder();
 
     @NoPathElement
-    String protectedField = "IMMUTABLE BY JAVA PATH!";
+    private final String protectedField = "IMMUTABLE BY JAVA PATH!";
 
     public void add(String str) {
         stringBuilder.append(str == null ? "N/A" : str);
@@ -459,7 +465,7 @@ javaPath.evalPath("firstName($0); lastName($1); age($2)", a, "John","Smith",55);
 
 Примеры:
 ```java
-// Тип указан непосредственно в строке JavaPath
+// Тип указан непосредственно в строке JavaPath. Потребуется кастинг
 Object instanceOfA = javaPath.initPath("(com.my.project.A #0).b", "test");
 // Тип передан как параметр метода initPath
 A instanceOfA = javaPath.initPath("#.b", A.class, "test");
