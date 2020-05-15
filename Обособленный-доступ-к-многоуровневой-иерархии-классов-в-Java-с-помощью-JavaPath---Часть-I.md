@@ -89,7 +89,7 @@ public void setNameService(String name) {
 не-public. Это особенно полезно для тестирования. JavaPath существенно облегчает инициализацию сложных объектов с
 private или final полями.
 
-Пример: String не immutable для JavaPath!
+Пример: Строки - мутируемые объекты для JavaPath!
 ```java
 final String str = "VALUE";
 JavaPath javaPath = new JavaPath(String.class);
