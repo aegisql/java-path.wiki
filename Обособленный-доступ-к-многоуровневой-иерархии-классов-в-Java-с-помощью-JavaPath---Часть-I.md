@@ -91,7 +91,7 @@ private или final полями.
 
 Пример: String не immutable для JavaPath!
 ```java
-String str = "VALUE";
+final String str = "VALUE";
 JavaPath javaPath = new JavaPath(String.class);
 assertEquals("VALUE",str);
 //Доступ к private final byte[] value; класса String 
