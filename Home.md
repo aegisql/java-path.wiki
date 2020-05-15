@@ -48,7 +48,7 @@ In weakly coupled applications you often need to evaluate some randomly parametr
 or deliver a piece of information to certain destination, 
 which can be deeply hidden in a very complex data model. Practically speaking, this destination is a field,  
 container or setter method in a nested class hierarchy. Example of such applications - a command pattern, 
-a message driven application, actor system, or a microservice, the idea is, sender of the data is aware about data structure, 
+a message driven application, actor system, or a micro-service, the idea is, sender of the data is aware about data structure, 
 but he has no direct access to the data and knows nothing about the object state on the recipients side. 
 In order to successfully assign a value to the desired field, or access certain method in the chain, all intermediate fields
 must exist and all getters must return right non null values.
