@@ -466,9 +466,9 @@ javaPath.evalPath("firstName($0); lastName($1); age($2)", a, "John","Smith",55);
 // Тип указан непосредственно в строке JavaPath. Потребуется кастинг
 Object instanceOfA = javaPath.initPath("(com.my.project.A #0).b", "test");
 // Тип передан как параметр метода initPath
-A instanceOfA = javaPath.initPath("#.b", A.class, "test");
+A instanceOfA = javaPath.initPath(A.class, "#.b", "test");
 // Имя корневого объекта может быть любым идентификатором, # или #0
-A instanceOfA = javaPath.initPath("root.b", A.class, "test");
+A instanceOfA = javaPath.initPath(A.class, "root.b", "test");
 ```
 ***
 
